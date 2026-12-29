@@ -1,0 +1,9 @@
+* -text
+*.rs linguist-language=Rust
+dc/** linguist-vendored
+libs/** linguist-vendored
+sdk/vendor/** linguist-vendored
+sdk/notices/** linguist-vendored
+*.otf binary
+*.postcard binary
+*.dic binary

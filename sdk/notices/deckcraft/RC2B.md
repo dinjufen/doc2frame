@@ -1,0 +1,1 @@
+Local renderer changes since RC1: use slide units for shadow blur and effect offsets, constrain group mask fills. Local vello_cpu changes: contiguous Gaussian spans for transparent edges. See sdk/vendor/vello_cpu in the source tree. Upstream copyright and licenses apply.

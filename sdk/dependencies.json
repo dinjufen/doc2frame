@@ -1,0 +1,1949 @@
+[
+  {
+    "package": "accesskit",
+    "version": "0.25.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/AccessKit/accesskit",
+    "texts": [
+      "notices/cargo/accesskit-0.25.1/UPSTREAM.txt"
+    ]
+  },
+  {
+    "package": "adler2",
+    "version": "2.0.1",
+    "license": "0BSD OR MIT OR Apache-2.0",
+    "repository": "https://github.com/oyvindln/adler2",
+    "texts": [
+      "notices/cargo/adler2-2.0.1/LICENSE-0BSD",
+      "notices/cargo/adler2-2.0.1/LICENSE-APACHE",
+      "notices/cargo/adler2-2.0.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "alloc-no-stdlib",
+    "version": "3.0.0",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/dropbox/rust-alloc-no-stdlib",
+    "texts": [
+      "notices/cargo/alloc-no-stdlib-3.0.0/LICENSE"
+    ]
+  },
+  {
+    "package": "alloc-stdlib",
+    "version": "0.3.0",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/dropbox/rust-alloc-no-stdlib",
+    "texts": [
+      "notices/cargo/alloc-stdlib-0.3.0/UPSTREAM.txt"
+    ]
+  },
+  {
+    "package": "arrayvec",
+    "version": "0.7.8",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/bluss/arrayvec",
+    "texts": [
+      "notices/cargo/arrayvec-0.7.8/LICENSE-APACHE",
+      "notices/cargo/arrayvec-0.7.8/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "autocfg",
+    "version": "1.5.1",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/cuviper/autocfg",
+    "texts": [
+      "notices/cargo/autocfg-1.5.1/LICENSE-APACHE",
+      "notices/cargo/autocfg-1.5.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "bitflags",
+    "version": "2.13.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/bitflags/bitflags",
+    "texts": [
+      "notices/cargo/bitflags-2.13.2/LICENSE-APACHE",
+      "notices/cargo/bitflags-2.13.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "brotli",
+    "version": "9.1.3",
+    "license": "BSD-3-Clause AND MIT",
+    "repository": "https://github.com/dropbox/rust-brotli",
+    "texts": [
+      "notices/cargo/brotli-9.1.3/LICENSE.BSD-3-Clause",
+      "notices/cargo/brotli-9.1.3/LICENSE.MIT"
+    ]
+  },
+  {
+    "package": "brotli-decompressor",
+    "version": "6.4.1",
+    "license": "BSD-3-Clause/MIT",
+    "repository": "https://github.com/dropbox/rust-brotli-decompressor",
+    "texts": [
+      "notices/cargo/brotli-decompressor-6.4.1/LICENSE"
+    ]
+  },
+  {
+    "package": "bytemuck",
+    "version": "1.25.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "texts": [
+      "notices/cargo/bytemuck-1.25.2/LICENSE-APACHE",
+      "notices/cargo/bytemuck-1.25.2/LICENSE-MIT",
+      "notices/cargo/bytemuck-1.25.2/LICENSE-ZLIB"
+    ]
+  },
+  {
+    "package": "bytemuck_derive",
+    "version": "1.12.1",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "texts": [
+      "notices/cargo/bytemuck_derive-1.12.1/LICENSE-APACHE",
+      "notices/cargo/bytemuck_derive-1.12.1/LICENSE-MIT",
+      "notices/cargo/bytemuck_derive-1.12.1/LICENSE-ZLIB"
+    ]
+  },
+  {
+    "package": "byteorder-lite",
+    "version": "0.1.0",
+    "license": "Unlicense OR MIT",
+    "repository": "https://github.com/image-rs/byteorder-lite",
+    "texts": [
+      "notices/cargo/byteorder-lite-0.1.0/LICENSE-MIT",
+      "notices/cargo/byteorder-lite-0.1.0/UNLICENSE"
+    ]
+  },
+  {
+    "package": "calendrical_calculations",
+    "version": "0.2.4",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/calendrical_calculations-0.2.4/LICENSE"
+    ]
+  },
+  {
+    "package": "cfg-if",
+    "version": "1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/cfg-if",
+    "texts": [
+      "notices/cargo/cfg-if-1.0.5/LICENSE-APACHE",
+      "notices/cargo/cfg-if-1.0.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "chrono",
+    "version": "0.4.45",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/chronotope/chrono",
+    "texts": [
+      "notices/cargo/chrono-0.4.45/LICENSE.txt"
+    ]
+  },
+  {
+    "package": "cobs",
+    "version": "0.3.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jamesmunns/cobs.rs",
+    "texts": [
+      "notices/cargo/cobs-0.3.0/LICENSE-APACHE",
+      "notices/cargo/cobs-0.3.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "color",
+    "version": "0.3.3",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/color",
+    "texts": [
+      "notices/cargo/color-0.3.3/LICENSE-APACHE",
+      "notices/cargo/color-0.3.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "color_quant",
+    "version": "1.1.0",
+    "license": "MIT",
+    "repository": "https://github.com/image-rs/color_quant.git",
+    "texts": [
+      "notices/cargo/color_quant-1.1.0/LICENSE"
+    ]
+  },
+  {
+    "package": "core_detect",
+    "version": "1.0.0",
+    "license": "MIT/Apache-2.0",
+    "repository": "https://github.com/thomcc/core_detect",
+    "texts": [
+      "notices/cargo/core_detect-1.0.0/LICENSE-APACHE",
+      "notices/cargo/core_detect-1.0.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "core_maths",
+    "version": "0.1.1",
+    "license": "MIT",
+    "repository": "https://github.com/robertbastian/core_maths",
+    "texts": [
+      "notices/cargo/core_maths-0.1.1/LICENSE"
+    ]
+  },
+  {
+    "package": "craft",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-audio",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-behavior",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-cfb",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-drawingml",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-font-catalog",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-host",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-i18n",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-keymap",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-media",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-metafile",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-opc",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-pptx",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-text",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-theme",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-tracked",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-ui-macros",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-xml",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "craft-zip",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "notices/craft-libs"
+    ]
+  },
+  {
+    "package": "crc32fast",
+    "version": "1.5.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/srijs/rust-crc32fast",
+    "texts": [
+      "notices/cargo/crc32fast-1.5.2/LICENSE-APACHE",
+      "notices/cargo/crc32fast-1.5.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "crossbeam-channel",
+    "version": "0.5.17",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "texts": [
+      "notices/cargo/crossbeam-channel-0.5.17/LICENSE-APACHE",
+      "notices/cargo/crossbeam-channel-0.5.17/LICENSE-MIT",
+      "notices/cargo/crossbeam-channel-0.5.17/LICENSE-THIRD-PARTY"
+    ]
+  },
+  {
+    "package": "crossbeam-deque",
+    "version": "0.8.8",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "texts": [
+      "notices/cargo/crossbeam-deque-0.8.8/LICENSE-APACHE",
+      "notices/cargo/crossbeam-deque-0.8.8/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "crossbeam-epoch",
+    "version": "0.9.21",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "texts": [
+      "notices/cargo/crossbeam-epoch-0.9.21/LICENSE-APACHE",
+      "notices/cargo/crossbeam-epoch-0.9.21/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "crossbeam-utils",
+    "version": "0.8.23",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "texts": [
+      "notices/cargo/crossbeam-utils-0.8.23/LICENSE-APACHE",
+      "notices/cargo/crossbeam-utils-0.8.23/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "deckcore",
+    "version": "0.9.5",
+    "license": "MIT",
+    "repository": null,
+    "texts": [
+      "../LICENSE"
+    ]
+  },
+  {
+    "package": "deckcraft-anim",
+    "version": "0.20.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "notices/deckcraft"
+    ]
+  },
+  {
+    "package": "deckcraft-color",
+    "version": "0.20.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "notices/deckcraft"
+    ]
+  },
+  {
+    "package": "deckcraft-fonts",
+    "version": "0.20.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "notices/deckcraft"
+    ]
+  },
+  {
+    "package": "deckcraft-geom",
+    "version": "0.20.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "notices/deckcraft"
+    ]
+  },
+  {
+    "package": "deckcraft-model",
+    "version": "0.20.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "notices/deckcraft"
+    ]
+  },
+  {
+    "package": "deckcraft-ppt",
+    "version": "0.20.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "notices/deckcraft"
+    ]
+  },
+  {
+    "package": "deckcraft-pptx",
+    "version": "0.20.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "notices/deckcraft"
+    ]
+  },
+  {
+    "package": "deckcraft-render",
+    "version": "0.20.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "notices/deckcraft"
+    ]
+  },
+  {
+    "package": "deckcraft-text",
+    "version": "0.20.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "notices/deckcraft"
+    ]
+  },
+  {
+    "package": "displaydoc",
+    "version": "0.2.7",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/yaahc/displaydoc",
+    "texts": [
+      "notices/cargo/displaydoc-0.2.7/LICENSE-APACHE",
+      "notices/cargo/displaydoc-0.2.7/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "ecolor",
+    "version": "0.37.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/emilk/egui",
+    "texts": [
+      "notices/cargo/ecolor-0.37.0/UPSTREAM.txt"
+    ]
+  },
+  {
+    "package": "either",
+    "version": "1.19.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rayon-rs/either",
+    "texts": [
+      "notices/cargo/either-1.19.0/LICENSE-APACHE",
+      "notices/cargo/either-1.19.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "emath",
+    "version": "0.37.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/emilk/egui/tree/main/crates/emath",
+    "texts": [
+      "notices/cargo/emath-0.37.0/UPSTREAM.txt"
+    ]
+  },
+  {
+    "package": "encoding_rs",
+    "version": "0.8.42",
+    "license": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+    "repository": "https://github.com/hsivonen/encoding_rs",
+    "texts": [
+      "notices/cargo/encoding_rs-0.8.42/COPYRIGHT",
+      "notices/cargo/encoding_rs-0.8.42/LICENSE-APACHE",
+      "notices/cargo/encoding_rs-0.8.42/LICENSE-MIT",
+      "notices/cargo/encoding_rs-0.8.42/LICENSE-WHATWG"
+    ]
+  },
+  {
+    "package": "epaint_default_fonts",
+    "version": "0.37.0",
+    "license": "(MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0",
+    "repository": "https://github.com/emilk/egui/tree/main/crates/epaint_default_fonts",
+    "texts": [
+      "notices/cargo/epaint_default_fonts-0.37.0/fonts/OFL.txt",
+      "notices/cargo/epaint_default_fonts-0.37.0/fonts/UFL.txt",
+      "notices/cargo/epaint_default_fonts-0.37.0/UPSTREAM.txt"
+    ]
+  },
+  {
+    "package": "equivalent",
+    "version": "1.0.2",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/indexmap-rs/equivalent",
+    "texts": [
+      "notices/cargo/equivalent-1.0.2/LICENSE-APACHE",
+      "notices/cargo/equivalent-1.0.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "euclid",
+    "version": "0.22.14",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/euclid",
+    "texts": [
+      "notices/cargo/euclid-0.22.14/COPYRIGHT",
+      "notices/cargo/euclid-0.22.14/LICENSE-APACHE",
+      "notices/cargo/euclid-0.22.14/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "fax",
+    "version": "0.2.7",
+    "license": "MIT",
+    "repository": "https://github.com/pdf-rs/fax",
+    "texts": [
+      "notices/cargo/fax-0.2.7/LICENSE"
+    ]
+  },
+  {
+    "package": "fdeflate",
+    "version": "0.3.7",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/fdeflate",
+    "texts": [
+      "notices/cargo/fdeflate-0.3.7/LICENSE-APACHE",
+      "notices/cargo/fdeflate-0.3.7/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "fearless_simd",
+    "version": "0.4.1",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/fearless_simd",
+    "texts": [
+      "notices/cargo/fearless_simd-0.4.1/LICENSE-APACHE",
+      "notices/cargo/fearless_simd-0.4.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "fixed_decimal",
+    "version": "0.7.3",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/fixed_decimal-0.7.3/LICENSE"
+    ]
+  },
+  {
+    "package": "flate2",
+    "version": "1.1.10",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/flate2-rs",
+    "texts": [
+      "notices/cargo/flate2-1.1.10/LICENSE-APACHE",
+      "notices/cargo/flate2-1.1.10/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "foldhash",
+    "version": "0.2.0",
+    "license": "Zlib",
+    "repository": "https://github.com/orlp/foldhash",
+    "texts": [
+      "notices/cargo/foldhash-0.2.0/LICENSE"
+    ]
+  },
+  {
+    "package": "font-types",
+    "version": "0.12.6",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/googlefonts/fontations",
+    "texts": [
+      "notices/cargo/font-types-0.12.6/LICENSE-APACHE",
+      "notices/cargo/font-types-0.12.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "fontique",
+    "version": "0.11.1",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/parley",
+    "texts": [
+      "notices/cargo/fontique-0.11.1/LICENSE-APACHE",
+      "notices/cargo/fontique-0.11.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "getrandom",
+    "version": "0.4.3",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/getrandom",
+    "texts": [
+      "notices/cargo/getrandom-0.4.3/LICENSE-APACHE",
+      "notices/cargo/getrandom-0.4.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "gif",
+    "version": "0.14.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/image-gif",
+    "texts": [
+      "notices/cargo/gif-0.14.2/LICENSE-APACHE",
+      "notices/cargo/gif-0.14.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "glifo",
+    "version": "0.3.0",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/vello",
+    "texts": [
+      "notices/cargo/glifo-0.3.0/LICENSE-APACHE",
+      "notices/cargo/glifo-0.3.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "guillotiere",
+    "version": "0.7.0",
+    "license": "MIT/Apache-2.0",
+    "repository": "https://github.com/nical/guillotiere",
+    "texts": [
+      "notices/cargo/guillotiere-0.7.0/LICENSE-APACHE",
+      "notices/cargo/guillotiere-0.7.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "half",
+    "version": "2.7.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/VoidStarKat/half-rs",
+    "texts": [
+      "notices/cargo/half-2.7.1/LICENSE-APACHE",
+      "notices/cargo/half-2.7.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "harfrust",
+    "version": "0.13.3",
+    "license": "MIT",
+    "repository": "https://github.com/harfbuzz/harfrust",
+    "texts": [
+      "notices/cargo/harfrust-0.13.3/LICENSE"
+    ]
+  },
+  {
+    "package": "hashbrown",
+    "version": "0.17.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "texts": [
+      "notices/cargo/hashbrown-0.17.1/LICENSE-APACHE",
+      "notices/cargo/hashbrown-0.17.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "hypher",
+    "version": "0.1.8",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/typst/hypher",
+    "texts": [
+      "notices/cargo/hypher-0.1.8/LICENSE-APACHE",
+      "notices/cargo/hypher-0.1.8/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "icu_calendar",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_calendar-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_collections",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_collections-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_datetime",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_datetime-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_decimal",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_decimal-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_locale_core",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_locale_core-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_locale_fallback",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_locale_fallback-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_locale_fallback_data",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_locale_fallback_data-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_normalizer",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_normalizer-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_normalizer_data",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_normalizer_data-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_pattern",
+    "version": "0.5.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_pattern-0.5.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_plurals",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_plurals-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_properties",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_properties-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_properties_data",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_properties_data-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_provider",
+    "version": "2.3.1",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_provider-2.3.1/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_provider_adapters",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_provider_adapters-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_provider_blob",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_provider_blob-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "icu_time",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/icu_time-2.3.0/LICENSE"
+    ]
+  },
+  {
+    "package": "image",
+    "version": "0.25.10",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/image",
+    "texts": [
+      "notices/cargo/image-0.25.10/LICENSE-APACHE",
+      "notices/cargo/image-0.25.10/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "image-webp",
+    "version": "0.2.4",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/image-webp",
+    "texts": [
+      "notices/cargo/image-webp-0.2.4/LICENSE-APACHE",
+      "notices/cargo/image-webp-0.2.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "indexmap",
+    "version": "2.14.2",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/indexmap-rs/indexmap",
+    "texts": [
+      "notices/cargo/indexmap-2.14.2/LICENSE-APACHE",
+      "notices/cargo/indexmap-2.14.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "itoa",
+    "version": "1.0.18",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/itoa",
+    "texts": [
+      "notices/cargo/itoa-1.0.18/LICENSE-APACHE",
+      "notices/cargo/itoa-1.0.18/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "kurbo",
+    "version": "0.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/kurbo",
+    "texts": [
+      "notices/cargo/kurbo-0.13.1/LICENSE-APACHE",
+      "notices/cargo/kurbo-0.13.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "libm",
+    "version": "0.2.16",
+    "license": "MIT",
+    "repository": "https://github.com/rust-lang/compiler-builtins",
+    "texts": [
+      "notices/cargo/libm-0.2.16/LICENSE.txt"
+    ]
+  },
+  {
+    "package": "linebender_resource_handle",
+    "version": "0.1.1",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/raw_resource_handle",
+    "texts": [
+      "notices/cargo/linebender_resource_handle-0.1.1/LICENSE-APACHE",
+      "notices/cargo/linebender_resource_handle-0.1.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "litemap",
+    "version": "0.8.3",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/litemap-0.8.3/LICENSE"
+    ]
+  },
+  {
+    "package": "log",
+    "version": "0.4.34",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/log",
+    "texts": [
+      "notices/cargo/log-0.4.34/LICENSE-APACHE",
+      "notices/cargo/log-0.4.34/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "memchr",
+    "version": "2.8.3",
+    "license": "Unlicense OR MIT",
+    "repository": "https://github.com/BurntSushi/memchr",
+    "texts": [
+      "notices/cargo/memchr-2.8.3/COPYING",
+      "notices/cargo/memchr-2.8.3/LICENSE-MIT",
+      "notices/cargo/memchr-2.8.3/UNLICENSE"
+    ]
+  },
+  {
+    "package": "memmap2",
+    "version": "0.9.11",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RazrFalcon/memmap2-rs",
+    "texts": [
+      "notices/cargo/memmap2-0.9.11/LICENSE-APACHE",
+      "notices/cargo/memmap2-0.9.11/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "miniz_oxide",
+    "version": "0.8.9",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+    "texts": [
+      "notices/cargo/miniz_oxide-0.8.9/LICENSE",
+      "notices/cargo/miniz_oxide-0.8.9/LICENSE-APACHE.md",
+      "notices/cargo/miniz_oxide-0.8.9/LICENSE-MIT.md",
+      "notices/cargo/miniz_oxide-0.8.9/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "package": "miniz_oxide",
+    "version": "0.9.1",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+    "texts": [
+      "notices/cargo/miniz_oxide-0.9.1/LICENSE",
+      "notices/cargo/miniz_oxide-0.9.1/LICENSE-APACHE.md",
+      "notices/cargo/miniz_oxide-0.9.1/LICENSE-MIT.md",
+      "notices/cargo/miniz_oxide-0.9.1/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "package": "moxcms",
+    "version": "0.8.1",
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "repository": "https://github.com/awxkee/moxcms.git",
+    "texts": [
+      "notices/cargo/moxcms-0.8.1/LICENSE-APACHE.md",
+      "notices/cargo/moxcms-0.8.1/LICENSE.md"
+    ]
+  },
+  {
+    "package": "multiversion_no_op",
+    "version": "1.0.0",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/hsivonen/multiversion_no_op",
+    "texts": [
+      "notices/cargo/multiversion_no_op-1.0.0/COPYRIGHT",
+      "notices/cargo/multiversion_no_op-1.0.0/LICENSE-APACHE",
+      "notices/cargo/multiversion_no_op-1.0.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "num-traits",
+    "version": "0.2.19",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-num/num-traits",
+    "texts": [
+      "notices/cargo/num-traits-0.2.19/LICENSE-APACHE",
+      "notices/cargo/num-traits-0.2.19/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "once_cell",
+    "version": "1.21.4",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/matklad/once_cell",
+    "texts": [
+      "notices/cargo/once_cell-1.21.4/LICENSE-APACHE",
+      "notices/cargo/once_cell-1.21.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "ordered-channel",
+    "version": "1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://gitlab.com/kornelski/ordered-channel",
+    "texts": [
+      "notices/cargo/ordered-channel-1.2.0/LICENSE"
+    ]
+  },
+  {
+    "package": "parlance",
+    "version": "0.1.1",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/parley",
+    "texts": [
+      "notices/cargo/parlance-0.1.1/LICENSE-APACHE",
+      "notices/cargo/parlance-0.1.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "peniko",
+    "version": "0.6.1",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/peniko",
+    "texts": [
+      "notices/cargo/peniko-0.6.1/LICENSE-APACHE",
+      "notices/cargo/peniko-0.6.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "png",
+    "version": "0.18.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/image-png",
+    "texts": [
+      "notices/cargo/png-0.18.1/LICENSE-APACHE",
+      "notices/cargo/png-0.18.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "polycool",
+    "version": "0.4.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/linebender/kurbo",
+    "texts": [
+      "notices/cargo/polycool-0.4.0/LICENSE-APACHE",
+      "notices/cargo/polycool-0.4.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "postcard",
+    "version": "1.1.3",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jamesmunns/postcard",
+    "texts": [
+      "notices/cargo/postcard-1.1.3/LICENSE-APACHE",
+      "notices/cargo/postcard-1.1.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "potential_utf",
+    "version": "0.1.6",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/potential_utf-0.1.6/LICENSE"
+    ]
+  },
+  {
+    "package": "proc-macro-crate",
+    "version": "3.5.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/bkchr/proc-macro-crate",
+    "texts": [
+      "notices/cargo/proc-macro-crate-3.5.0/LICENSE-APACHE",
+      "notices/cargo/proc-macro-crate-3.5.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "proc-macro2",
+    "version": "1.0.107",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/proc-macro2",
+    "texts": [
+      "notices/cargo/proc-macro2-1.0.107/LICENSE-APACHE",
+      "notices/cargo/proc-macro2-1.0.107/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "pxfm",
+    "version": "0.1.30",
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "repository": "https://github.com/awxkee/pxfm",
+    "texts": [
+      "notices/cargo/pxfm-0.1.30/LICENSE-APACHE.md",
+      "notices/cargo/pxfm-0.1.30/LICENSE.md"
+    ]
+  },
+  {
+    "package": "quick-error",
+    "version": "2.0.1",
+    "license": "MIT/Apache-2.0",
+    "repository": "http://github.com/tailhook/quick-error",
+    "texts": [
+      "notices/cargo/quick-error-2.0.1/LICENSE-APACHE",
+      "notices/cargo/quick-error-2.0.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "quick-xml",
+    "version": "0.41.0",
+    "license": "MIT",
+    "repository": "https://github.com/tafia/quick-xml",
+    "texts": [
+      "notices/cargo/quick-xml-0.41.0/LICENSE-MIT.md"
+    ]
+  },
+  {
+    "package": "quote",
+    "version": "1.0.47",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/quote",
+    "texts": [
+      "notices/cargo/quote-1.0.47/LICENSE-APACHE",
+      "notices/cargo/quote-1.0.47/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "rayon",
+    "version": "1.12.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rayon-rs/rayon",
+    "texts": [
+      "notices/cargo/rayon-1.12.0/LICENSE-APACHE",
+      "notices/cargo/rayon-1.12.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "rayon-core",
+    "version": "1.13.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rayon-rs/rayon",
+    "texts": [
+      "notices/cargo/rayon-core-1.13.0/LICENSE-APACHE",
+      "notices/cargo/rayon-core-1.13.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "read-fonts",
+    "version": "0.41.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/googlefonts/fontations",
+    "texts": [
+      "notices/cargo/read-fonts-0.41.0/LICENSE-APACHE",
+      "notices/cargo/read-fonts-0.41.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "read-fonts",
+    "version": "0.43.3",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/googlefonts/fontations",
+    "texts": [
+      "notices/cargo/read-fonts-0.43.3/LICENSE-APACHE",
+      "notices/cargo/read-fonts-0.43.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "read-fonts",
+    "version": "0.44.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/googlefonts/fontations",
+    "texts": [
+      "notices/cargo/read-fonts-0.44.0/LICENSE-APACHE",
+      "notices/cargo/read-fonts-0.44.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "roxmltree",
+    "version": "0.21.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RazrFalcon/roxmltree",
+    "texts": [
+      "notices/cargo/roxmltree-0.21.2/LICENSE-APACHE",
+      "notices/cargo/roxmltree-0.21.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "rustversion",
+    "version": "1.0.23",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/rustversion",
+    "texts": [
+      "notices/cargo/rustversion-1.0.23/LICENSE-APACHE",
+      "notices/cargo/rustversion-1.0.23/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "scopeguard",
+    "version": "1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/bluss/scopeguard",
+    "texts": [
+      "notices/cargo/scopeguard-1.2.0/LICENSE-APACHE",
+      "notices/cargo/scopeguard-1.2.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "serde",
+    "version": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/serde-rs/serde",
+    "texts": [
+      "notices/cargo/serde-1.0.229/LICENSE-APACHE",
+      "notices/cargo/serde-1.0.229/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "serde_core",
+    "version": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/serde-rs/serde",
+    "texts": [
+      "notices/cargo/serde_core-1.0.229/LICENSE-APACHE",
+      "notices/cargo/serde_core-1.0.229/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "serde_derive",
+    "version": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/serde-rs/serde",
+    "texts": [
+      "notices/cargo/serde_derive-1.0.229/LICENSE-APACHE",
+      "notices/cargo/serde_derive-1.0.229/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "serde_json",
+    "version": "1.0.154",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/serde-rs/json",
+    "texts": [
+      "notices/cargo/serde_json-1.0.154/LICENSE-APACHE",
+      "notices/cargo/serde_json-1.0.154/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "serde_spanned",
+    "version": "1.1.3",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml",
+    "texts": [
+      "notices/cargo/serde_spanned-1.1.3/LICENSE-APACHE",
+      "notices/cargo/serde_spanned-1.1.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "simd-adler32",
+    "version": "0.3.10",
+    "license": "MIT",
+    "repository": "https://github.com/mcountryman/simd-adler32",
+    "texts": [
+      "notices/cargo/simd-adler32-0.3.10/LICENSE.md"
+    ]
+  },
+  {
+    "package": "simdutf8",
+    "version": "0.1.5",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rusticstuff/simdutf8",
+    "texts": [
+      "notices/cargo/simdutf8-0.1.5/LICENSE-Apache",
+      "notices/cargo/simdutf8-0.1.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "skrifa",
+    "version": "0.44.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/googlefonts/fontations",
+    "texts": [
+      "notices/cargo/skrifa-0.44.0/LICENSE-APACHE",
+      "notices/cargo/skrifa-0.44.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "skrifa",
+    "version": "0.47.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/googlefonts/fontations",
+    "texts": [
+      "notices/cargo/skrifa-0.47.0/LICENSE-APACHE",
+      "notices/cargo/skrifa-0.47.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "smallvec",
+    "version": "1.16.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/rust-smallvec",
+    "texts": [
+      "notices/cargo/smallvec-1.16.2/LICENSE-APACHE",
+      "notices/cargo/smallvec-1.16.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "stable_deref_trait",
+    "version": "1.2.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storyyeller/stable_deref_trait",
+    "texts": [
+      "notices/cargo/stable_deref_trait-1.2.1/LICENSE-APACHE",
+      "notices/cargo/stable_deref_trait-1.2.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "syn",
+    "version": "2.0.119",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/syn",
+    "texts": [
+      "notices/cargo/syn-2.0.119/LICENSE-APACHE",
+      "notices/cargo/syn-2.0.119/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "syn",
+    "version": "3.0.6",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/syn",
+    "texts": [
+      "notices/cargo/syn-3.0.6/LICENSE-APACHE",
+      "notices/cargo/syn-3.0.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "synstructure",
+    "version": "0.14.0",
+    "license": "MIT",
+    "repository": "https://github.com/mystor/synstructure",
+    "texts": [
+      "notices/cargo/synstructure-0.14.0/LICENSE"
+    ]
+  },
+  {
+    "package": "sys-locale",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/1Password/sys-locale",
+    "texts": [
+      "notices/cargo/sys-locale-0.3.2/LICENSE-APACHE",
+      "notices/cargo/sys-locale-0.3.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "thiserror",
+    "version": "2.0.21",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "texts": [
+      "notices/cargo/thiserror-2.0.21/LICENSE-APACHE",
+      "notices/cargo/thiserror-2.0.21/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "thiserror-impl",
+    "version": "2.0.21",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "texts": [
+      "notices/cargo/thiserror-impl-2.0.21/LICENSE-APACHE",
+      "notices/cargo/thiserror-impl-2.0.21/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "thread_local",
+    "version": "1.1.10",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Amanieu/thread_local-rs",
+    "texts": [
+      "notices/cargo/thread_local-1.1.10/LICENSE-APACHE",
+      "notices/cargo/thread_local-1.1.10/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "tiff",
+    "version": "0.11.3",
+    "license": "MIT",
+    "repository": "https://github.com/image-rs/image-tiff",
+    "texts": [
+      "notices/cargo/tiff-0.11.3/LICENSE",
+      "notices/cargo/tiff-0.11.3/tests/COPYRIGHT"
+    ]
+  },
+  {
+    "package": "tinystr",
+    "version": "0.8.4",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/tinystr-0.8.4/LICENSE"
+    ]
+  },
+  {
+    "package": "toml",
+    "version": "1.1.8+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml",
+    "texts": [
+      "notices/cargo/toml-1.1.8+spec-1.1.0/LICENSE-APACHE",
+      "notices/cargo/toml-1.1.8+spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "toml_datetime",
+    "version": "1.1.3+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml",
+    "texts": [
+      "notices/cargo/toml_datetime-1.1.3+spec-1.1.0/LICENSE-APACHE",
+      "notices/cargo/toml_datetime-1.1.3+spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "toml_edit",
+    "version": "0.25.15+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml",
+    "texts": [
+      "notices/cargo/toml_edit-0.25.15+spec-1.1.0/LICENSE-APACHE",
+      "notices/cargo/toml_edit-0.25.15+spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "toml_parser",
+    "version": "1.1.7+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml",
+    "texts": [
+      "notices/cargo/toml_parser-1.1.7+spec-1.1.0/LICENSE-APACHE",
+      "notices/cargo/toml_parser-1.1.7+spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "typed-path",
+    "version": "0.13.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/chipsenkbeil/typed-path",
+    "texts": [
+      "notices/cargo/typed-path-0.13.0/LICENSE-APACHE",
+      "notices/cargo/typed-path-0.13.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "unicode-bidi",
+    "version": "0.3.18",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/unicode-bidi",
+    "texts": [
+      "notices/cargo/unicode-bidi-0.3.18/COPYRIGHT",
+      "notices/cargo/unicode-bidi-0.3.18/LICENSE-APACHE",
+      "notices/cargo/unicode-bidi-0.3.18/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "unicode-bidi-mirroring",
+    "version": "0.4.0",
+    "license": "MIT/Apache-2.0",
+    "repository": "https://github.com/RazrFalcon/unicode-bidi-mirroring",
+    "texts": [
+      "notices/cargo/unicode-bidi-mirroring-0.4.0/LICENSE-APACHE",
+      "notices/cargo/unicode-bidi-mirroring-0.4.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "unicode-general-category",
+    "version": "1.1.0",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/yeslogic/unicode-general-category",
+    "texts": [
+      "notices/cargo/unicode-general-category-1.1.0/LICENSE"
+    ]
+  },
+  {
+    "package": "unicode-ident",
+    "version": "1.0.26",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "repository": "https://github.com/dtolnay/unicode-ident",
+    "texts": [
+      "notices/cargo/unicode-ident-1.0.26/LICENSE-APACHE",
+      "notices/cargo/unicode-ident-1.0.26/LICENSE-MIT",
+      "notices/cargo/unicode-ident-1.0.26/LICENSE-UNICODE"
+    ]
+  },
+  {
+    "package": "unicode-linebreak",
+    "version": "0.1.5",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/axelf4/unicode-linebreak",
+    "texts": [
+      "notices/cargo/unicode-linebreak-0.1.5/LICENSE"
+    ]
+  },
+  {
+    "package": "unicode-segmentation",
+    "version": "1.13.3",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/unicode-rs/unicode-segmentation",
+    "texts": [
+      "notices/cargo/unicode-segmentation-1.13.3/COPYRIGHT",
+      "notices/cargo/unicode-segmentation-1.13.3/LICENSE-APACHE",
+      "notices/cargo/unicode-segmentation-1.13.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "utf16_iter",
+    "version": "1.0.5",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/hsivonen/utf16_iter",
+    "texts": [
+      "notices/cargo/utf16_iter-1.0.5/COPYRIGHT",
+      "notices/cargo/utf16_iter-1.0.5/LICENSE-APACHE",
+      "notices/cargo/utf16_iter-1.0.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "utf8_iter",
+    "version": "1.0.4",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/hsivonen/utf8_iter",
+    "texts": [
+      "notices/cargo/utf8_iter-1.0.4/COPYRIGHT",
+      "notices/cargo/utf8_iter-1.0.4/LICENSE-APACHE",
+      "notices/cargo/utf8_iter-1.0.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "uuid",
+    "version": "1.27.0",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/uuid-rs/uuid",
+    "texts": [
+      "notices/cargo/uuid-1.27.0/LICENSE-APACHE",
+      "notices/cargo/uuid-1.27.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "vello_common",
+    "version": "0.2.0",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/vello",
+    "texts": [
+      "notices/cargo/vello_common-0.2.0/LICENSE-APACHE",
+      "notices/cargo/vello_common-0.2.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "vello_cpu",
+    "version": "0.2.0",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/vello",
+    "texts": [
+      "notices/cargo/vello_cpu-0.2.0/LICENSE-APACHE",
+      "notices/cargo/vello_cpu-0.2.0/LICENSE-MIT"
+    ],
+    "local": true,
+    "modified": [
+      "src/filter/gaussian_blur.rs"
+    ]
+  },
+  {
+    "package": "web-time",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/daxpedda/web-time",
+    "texts": [
+      "notices/cargo/web-time-1.1.0/LICENSE-APACHE",
+      "notices/cargo/web-time-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "weezl",
+    "version": "0.1.12",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/weezl",
+    "texts": [
+      "notices/cargo/weezl-0.1.12/LICENSE-APACHE",
+      "notices/cargo/weezl-0.1.12/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "windows",
+    "version": "0.62.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-0.62.2/license-apache-2.0",
+      "notices/cargo/windows-0.62.2/license-mit"
+    ]
+  },
+  {
+    "package": "windows-collections",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-collections-0.3.2/license-apache-2.0",
+      "notices/cargo/windows-collections-0.3.2/license-mit"
+    ]
+  },
+  {
+    "package": "windows-core",
+    "version": "0.62.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-core-0.62.2/license-apache-2.0",
+      "notices/cargo/windows-core-0.62.2/license-mit"
+    ]
+  },
+  {
+    "package": "windows-future",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-future-0.3.2/license-apache-2.0",
+      "notices/cargo/windows-future-0.3.2/license-mit"
+    ]
+  },
+  {
+    "package": "windows-implement",
+    "version": "0.60.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-implement-0.60.2/license-apache-2.0",
+      "notices/cargo/windows-implement-0.60.2/license-mit"
+    ]
+  },
+  {
+    "package": "windows-interface",
+    "version": "0.59.3",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-interface-0.59.3/license-apache-2.0",
+      "notices/cargo/windows-interface-0.59.3/license-mit"
+    ]
+  },
+  {
+    "package": "windows-link",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-link-0.2.1/license-apache-2.0",
+      "notices/cargo/windows-link-0.2.1/license-mit"
+    ]
+  },
+  {
+    "package": "windows-numerics",
+    "version": "0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-numerics-0.3.1/license-apache-2.0",
+      "notices/cargo/windows-numerics-0.3.1/license-mit"
+    ]
+  },
+  {
+    "package": "windows-registry",
+    "version": "0.6.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-registry-0.6.1/license-apache-2.0",
+      "notices/cargo/windows-registry-0.6.1/license-mit"
+    ]
+  },
+  {
+    "package": "windows-result",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-result-0.4.1/license-apache-2.0",
+      "notices/cargo/windows-result-0.4.1/license-mit"
+    ]
+  },
+  {
+    "package": "windows-strings",
+    "version": "0.5.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-strings-0.5.1/license-apache-2.0",
+      "notices/cargo/windows-strings-0.5.1/license-mit"
+    ]
+  },
+  {
+    "package": "windows-sys",
+    "version": "0.61.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-sys-0.61.2/license-apache-2.0",
+      "notices/cargo/windows-sys-0.61.2/license-mit"
+    ]
+  },
+  {
+    "package": "windows-threading",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "texts": [
+      "notices/cargo/windows-threading-0.2.1/license-apache-2.0",
+      "notices/cargo/windows-threading-0.2.1/license-mit"
+    ]
+  },
+  {
+    "package": "winnow",
+    "version": "1.0.4",
+    "license": "MIT",
+    "repository": "https://github.com/winnow-rs/winnow",
+    "texts": [
+      "notices/cargo/winnow-1.0.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "write16",
+    "version": "1.0.0",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/hsivonen/write16",
+    "texts": [
+      "notices/cargo/write16-1.0.0/COPYRIGHT",
+      "notices/cargo/write16-1.0.0/LICENSE-APACHE",
+      "notices/cargo/write16-1.0.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "writeable",
+    "version": "0.6.4",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/writeable-0.6.4/LICENSE"
+    ]
+  },
+  {
+    "package": "yoke",
+    "version": "0.8.3",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/yoke-0.8.3/LICENSE"
+    ]
+  },
+  {
+    "package": "yoke-derive",
+    "version": "0.8.4",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/yoke-derive-0.8.4/LICENSE"
+    ]
+  },
+  {
+    "package": "zerocopy",
+    "version": "0.8.61",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/google/zerocopy",
+    "texts": [
+      "notices/cargo/zerocopy-0.8.61/LICENSE-APACHE",
+      "notices/cargo/zerocopy-0.8.61/LICENSE-BSD",
+      "notices/cargo/zerocopy-0.8.61/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "zerocopy-derive",
+    "version": "0.8.61",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "repository": "https://github.com/google/zerocopy",
+    "texts": [
+      "notices/cargo/zerocopy-derive-0.8.61/LICENSE-APACHE",
+      "notices/cargo/zerocopy-derive-0.8.61/LICENSE-BSD",
+      "notices/cargo/zerocopy-derive-0.8.61/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "zerofrom",
+    "version": "0.1.8",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/zerofrom-0.1.8/LICENSE"
+    ]
+  },
+  {
+    "package": "zerofrom-derive",
+    "version": "0.1.8",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/zerofrom-derive-0.1.8/LICENSE"
+    ]
+  },
+  {
+    "package": "zerotrie",
+    "version": "0.2.5",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/zerotrie-0.2.5/LICENSE"
+    ]
+  },
+  {
+    "package": "zerovec",
+    "version": "0.11.8",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/zerovec-0.11.8/LICENSE"
+    ]
+  },
+  {
+    "package": "zerovec-derive",
+    "version": "0.11.6",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "notices/cargo/zerovec-derive-0.11.6/LICENSE"
+    ]
+  },
+  {
+    "package": "zip",
+    "version": "9.1.0",
+    "license": "MIT",
+    "repository": "https://github.com/zip-rs/zip2",
+    "texts": [
+      "notices/cargo/zip-9.1.0/LICENSE"
+    ]
+  },
+  {
+    "package": "zmij",
+    "version": "1.0.23",
+    "license": "MIT",
+    "repository": "https://github.com/dtolnay/zmij",
+    "texts": [
+      "notices/cargo/zmij-1.0.23/LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "zune-core",
+    "version": "0.5.3",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "repository": "https://github.com/etemesi254/zune-image",
+    "texts": [
+      "notices/cargo/zune-core-0.5.3/LICENSE-APACHE",
+      "notices/cargo/zune-core-0.5.3/LICENSE-MIT",
+      "notices/cargo/zune-core-0.5.3/LICENSE-ZLIB"
+    ]
+  },
+  {
+    "package": "zune-jpeg",
+    "version": "0.5.15",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "repository": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
+    "texts": [
+      "notices/cargo/zune-jpeg-0.5.15/LICENSE-APACHE",
+      "notices/cargo/zune-jpeg-0.5.15/LICENSE-MIT",
+      "notices/cargo/zune-jpeg-0.5.15/LICENSE-ZLIB"
+    ]
+  }
+]

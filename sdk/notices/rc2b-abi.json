@@ -1,0 +1,7 @@
+{
+  "base": "abi-v1.json",
+  "additional": [
+    "ds_set_isolated_texture_callback"
+  ],
+  "dll": "fd2f35bfb318e848f78e1de4f36f5458923442ebe2ea8aa92311eda52e6235d6"
+}

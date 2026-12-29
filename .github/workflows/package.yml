@@ -1,0 +1,54 @@
+name: Windows integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Rust and prepare the build-only media dependency
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          if ($LASTEXITCODE) { throw 'Rust installation failed' }
+          "RUSTUP_TOOLCHAIN=1.95.0" >> $env:GITHUB_ENV
+          $meta = Get-Content sdk/notices/media-runtime.json -Raw | ConvertFrom-Json
+          $name = 'ffmpeg-n8.1.4-42-g989534991c-win64-lgpl-shared-8.1'
+          $url = "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-17-12-44/$name.zip"
+          $archive = "$env:RUNNER_TEMP/media.zip"
+          curl.exe -fsSL --retry 4 -o $archive $url
+          if ($LASTEXITCODE -or "sha256:$((Get-FileHash $archive).Hash)" -ne $meta.archive) { throw 'Media dependency hash mismatch' }
+          tar.exe -xf $archive -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'Extraction failed' }
+          "FF_ROOT=$env:RUNNER_TEMP/$name" >> $env:GITHUB_ENV
+      - name: Build, test and package
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          Import-Module "$vs/Common7/Tools/Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          & ./build.ps1 -FFmpegRoot $env:FF_ROOT
+          cargo test --manifest-path sdk/Cargo.toml --release --locked --lib
+          if ($LASTEXITCODE) { throw 'Unit tests failed' }
+          python tools/package.py
+          if ($LASTEXITCODE) { throw 'Package failed' }
+          & ./tools/verify.ps1 -FFmpegRoot $env:FF_ROOT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doc2frame-windows-x64
+          path: dist/doc2frame-*-windows-x64-integration.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
