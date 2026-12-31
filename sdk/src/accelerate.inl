@@ -16,7 +16,7 @@ bool ensureDevice(){
     if(!triedDevice){
         triedDevice=true;
         auto device=std::make_unique<gpu::Device>();
-        device->open();
+        device->open(mediaAvailable());
         graphics=std::move(device);
         std::lock_guard l(mu);memcpy(adapter,graphics->name,sizeof(adapter));
     }
@@ -88,7 +88,7 @@ void prepareGraphics(const Info& m){
         fast=true;
     }catch(...){++fallbacks;}
 }
-Video composite(int64_t pts,const gpu::Input* in,size_t n){
+Video composite(int64_t pts,const gpu::Input* in,size_t n,std::vector<uint8_t>* reuse=nullptr){
     if(n&&fast){
         try{
             auto at=std::min(pts,dynamicUntil);
@@ -96,7 +96,10 @@ Video composite(int64_t pts,const gpu::Input* in,size_t n){
             else if(at!=lastPaint)prepareScene(in,n,at,true);
             Video result{pts,{}};
             if(textureCb)result.shared=pool.acquire(*graphics,cfg.width,cfg.height,retired);
-            if(!textureCb||cfg.video)result.data.resize(size_t(cfg.width)*cfg.height*4);
+            if(!textureCb||cfg.video){
+                if(reuse)result.data.swap(*reuse);
+                result.data.resize(size_t(cfg.width)*cfg.height*4);
+            }
             scene->render(*graphics,in,result.data.empty()?nullptr:result.data.data(),
                 result.shared?result.shared->slot.get():nullptr);
             if(!result.data.empty())++readbacks;

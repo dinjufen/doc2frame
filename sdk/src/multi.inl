@@ -3,7 +3,7 @@
 struct Object {
     Track src{};
     CachedVideo* cache=nullptr;
-    bool carry=false;
+    bool carry=false,stub=false;
     uint32_t originPage=0;
     int64_t cycle=0,notified=0;
     std::thread worker;
@@ -137,6 +137,7 @@ int objectControl(uint64_t gen,uint32_t id,uint32_t cmd,float gain){
     auto it=std::find_if(objects.begin(),objects.end(),[&](auto& o){return o->src.id==id;});
     if(it==objects.end())return DS_INVALID;
     Object& o=**it;
+    if(o.stub)return DS_UNSUPPORTED;
     auto now=position();
     unsigned ev=0;
     if(cmd==DS_GAIN){
@@ -174,6 +175,8 @@ int objectControl(uint64_t gen,uint32_t id,uint32_t cmd,float gain){
 void groupVideo(int64_t duration) noexcept {
     constexpr int64_t inf=INT64_MAX;
     int64_t tick=duration?0:inf,j=0,last=-1;
+    // Keep one CPU readback buffer per compositor, never across generations.
+    std::vector<uint8_t> pixels;
     try{
         for(;;){
             std::unique_lock l(mu);
@@ -182,7 +185,10 @@ void groupVideo(int64_t duration) noexcept {
             if(realtime&&last>=0&&duration==0){
                 const auto now=position();
                 for(auto& x:objects)if(x->phase==DS_RUNNING){
-                    while(x->pictures.size()>1&&x->base+x->pictures[1]->pts+(pace?15000:0)<=now){
+                    // Absorb a short scheduling spike before discarding decoded
+                    // frames. Still drop backlog for a persistently slow sink.
+                    const int64_t grace=pace?15000:(!textureCb&&fast?33333:0);
+                    while(x->pictures.size()>1&&x->base+x->pictures[1]->pts+grace<=now){
                         x->pictures.pop_front();++skipped;wake.notify_all();
                     }
                 }
@@ -220,7 +226,7 @@ void groupVideo(int64_t duration) noexcept {
             }
             l.unlock();
             auto composeStart=Clock::now();
-            auto frame=composite(due,planes,count);
+            auto frame=composite(due,planes,count,&pixels);
             peakCompose=std::max<uint64_t>(peakCompose.load(),std::chrono::duration_cast<us>(Clock::now()-composeStart).count());
             l.lock();
             while(!cancel&&!error&&rev==revision&&state.phase==DS_PLAYING&&position()<due)
@@ -244,6 +250,7 @@ void groupVideo(int64_t duration) noexcept {
             }
             visualDone=tick==inf;outputPending=isolatedTexture;wake.notify_all();l.unlock();
             auto submit=Clock::now();output(frame);
+            pixels.swap(frame.data);
             if(isolatedTexture){std::lock_guard done(mu);outputPending=false;wake.notify_all();}
             peakOutput=std::max<uint64_t>(peakOutput.load(),std::chrono::duration_cast<us>(Clock::now()-submit).count());
         }
@@ -359,7 +366,7 @@ void groupClock(int64_t duration){
             if(ev){
                 ++revision;wake.notify_all();l.unlock();notifyObject(*x,ev,rc);l.lock();
             }
-            live|=active(*x);failed|=x->phase==DS_FAILED;
+            live|=active(*x);failed|=x->phase==DS_FAILED&&!x->stub;
         }
         if(!live&&visualDone&&!repaint){
             if(outputPending){wake.wait(l);continue;}

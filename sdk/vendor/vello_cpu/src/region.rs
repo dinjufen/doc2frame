@@ -116,6 +116,16 @@ pub(crate) struct Regions<'a> {
 }
 
 impl<'a> Regions<'a> {
+    #[cfg(all(feature = "multithreading", target_os = "windows"))]
+    pub(crate) fn row_count(&self) -> usize {
+        self.regions.len()
+    }
+
+    #[cfg(all(feature = "multithreading", target_os = "windows"))]
+    pub(crate) fn bands(&mut self) -> core::slice::ChunksMut<'_, Region<'a>> {
+        self.regions.chunks_mut(12)
+    }
+
     pub(crate) fn new(
         target: &'a mut PixmapMut<'_>,
         scene_size: (u16, u16),

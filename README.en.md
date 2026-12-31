@@ -1,16 +1,46 @@
 # doc2frame
 
-[简体中文](README.md) · [Download prerelease](https://github.com/dinjufen/doc2frame/releases/tag/v1.0.0-rc2b) · [Builds](https://github.com/dinjufen/doc2frame/actions/workflows/package.yml)
+[简体中文](README.md) · [Download prerelease](https://github.com/dinjufen/doc2frame/releases/tag/v1.0.0-rc3) · [Builds](https://github.com/dinjufen/doc2frame/actions/workflows/package.yml)
 
-Render a local presentation as video frames and PCM audio. Step through animations, control media objects and send CPU pixels or D3D11 shared textures to your own application. PowerPoint, a browser and Node.js are unnecessary at runtime.
+Render local PDFs and slides as static pages or play presentations with video and audio. Step through animations, control media objects and send CPU pixels or D3D11 shared textures to your own application. PowerPoint, a browser and Node.js are unnecessary at runtime.
 
-**v1.0.0-rc2b · Windows x64 prerelease.** Supports PPTX with limited legacy PPT coverage. Word, PDF, macOS and an installable OBS plugin are outside this release. Use trusted files only. Parsing runs inside the host process. Clean Windows deployment testing is pending.
+**Windows x64 · 1.0.0-rc3**, prerelease. This tree supports PDF, PPTX and limited legacy PPT. Only open trusted files in this in-process SDK. Word, Excel, macOS and the OBS plugin are outside this build.
 
-## Try the player
+## Static document API
 
-1. Download and unpack `doc2frame-1.0.0-rc2b-windows-x64-integration.zip`. GitHub source archives do not include the player binary.
-2. Install a compatible Visual C++ x64 runtime. Put the following five DLLs from one compatible Windows x64 FFmpeg shared build in `bin`. All five must be present even for static slides. ffmpeg.exe alone is insufficient.
-3. Launch `bin\DeckPreview.exe` and open a local PPTX. Use the thumbnail panel and playback controls to navigate, advance animations and pause. The player retains its original Deck Preview name.
+Install the x64 Visual C++ runtime. Deploy the contents of bin next to the executable, including fonts and notices. PDF requires doc2frame-pdfium.dll next to decksdk.dll. PPT-only deployments can omit PDFium. Neither static path needs FFmpeg.
+
+~~~cpp
+#include <doc2frame.hpp>
+
+int main() {
+    doc2frame::document doc("report.pdf");
+    auto info = doc.info();
+    doc.pdf_sampling(2);
+    auto frame = doc.render(1280,720);
+    doc.pdf_sampling(1);
+    auto thumb = doc.render(320,180,info.pages,DS_RGBA8);
+    if (info.pages>1) doc.next();
+}
+~~~
+
+Include doc2frame.h for C or doc2frame.hpp for C++17. d2f_info returns format, page count and current page. d2f_aspect reports displayed width divided by height after rotation. d2f_render_page fits content into a 1–4096 pixel canvas per side, tightly packed BGRA8 by default in C++ or RGBA8 on request. PDFs use a centered white canvas with printable visual content and supported annotations. No scripting, interactive forms or password entry. PDF files are held in memory. Static slides use their final build.
+
+Pages are one-based. Page 0 means current for aspect and rendering only. Rendering a specific page preserves the cursor. d2f_next and d2f_prev move by page and return DS_STATE at the boundary. An invalid jump returns DS_INVALID. Missing PDFium returns DS_UNSUPPORTED. Failed loads return DS_OPEN_ERROR. Calls are serialized per document and PDFium is serialized globally. Stop all callers before d2f_close. C++ handles are move-only and close automatically. See examples/consumer/document.c and pages.cpp.
+
+### Small text and fine lines
+
+PDF defaults to native resolution for navigation and thumbnails. For dense text or image export, use `doc.pdf_sampling(2)` or `doc.pdf_sampling(3)` in C++, or `d2f_set_pdf_sampling(doc, 2)` in C. The renderer samples at this scale on each axis and averages the covered area. The setting is per document. Pass 1 to restore native rendering. Other formats return DS_UNSUPPORTED.
+
+The intermediate canvas for supersampling is limited to 6144 pixels per side and 20 million pixels in total. Invalid sizes or factors return DS_INVALID. A 1920 × 1080 output at 3× requires about 71 MiB of temporary pixel storage, released before return. Use native rendering for 4K.
+
+Closing a PDF releases page data, the document and its input buffer. The SDK caches the PDFium module. After 16 load attempts it resets the engine once all PDFs are closed. Internal caches can persist while any PDF remains open. Before dynamically unloading decksdk.dll, stop all calls, close every PDF and call d2f_release_pdfium() or doc2frame::release_pdfium() outside DllMain. It returns DS_STATE if a PDF is still open. Opening another PDF reloads the module. Avoid unloading it after each document.
+
+## Presentation playback
+
+If an embedded media part contains only a filename, the slide and other objects remain available. Register ds_media_listen to receive DS_OBJ_ERROR with DS_DECODE_ERROR, or ds_set_log_callback for a diagnostic. The SDK does not follow the filename to an external path. Re-embed the original media to restore playback.
+
+DeckPreview.exe still opens presentations only. Use ds_* for animation steps, textures and media. For embedded media install all five shared libraries below from one compatible x64 build in bin before starting the host. ffmpeg.exe alone is insufficient. Media availability is checked once at first texture or media use. Without FFmpeg, static frames and non-media animations work. Operations requiring decoding return DS_UNSUPPORTED. Restart after installing the DLLs.
 
 |Purpose|Required files supplied by the host|
 |---|---|
@@ -60,7 +90,7 @@ Use one control thread per player. Keep callbacks short. Do not issue control or
 
 ## Build from source
 
-Use x64 MSVC developer PowerShell with C++20 desktop tools, Windows SDK, Rust MSVC 1.95.0, Cargo and Python 3.11+. Supply a compatible FFmpeg development root with include, lib containing MSVC import libraries and bin containing the five DLLs.
+Use x64 MSVC developer PowerShell with C++20 desktop tools, Windows SDK, Rust MSVC 1.95.0, Cargo and Python 3.11+. Supply a compatible FFmpeg development root with include and bin containing the five DLLs. MSVC generates delay-load import libraries.
 
 ~~~powershell
 .\build.ps1 -FFmpegRoot C:\ffmpeg
@@ -69,7 +99,7 @@ python tools/package.py
 .\tools\verify.ps1 -FFmpegRoot C:\ffmpeg
 ~~~
 
-The first build fetches locked Cargo dependencies. Use -Offline with a populated cache. Development builds copy external DLLs into sdk/bin for testing. **Only distribute the integration ZIP in dist.** The packager uses an allowlist and embeds SHA256.json. Actions builds and checks the package on main, version tags, PRs and manual runs. Publishing a release is separate. CI does not replace hardware endurance tests.
+The first build fetches locked Cargo dependencies and PDFium. For offline use pre-stage the locked wheel with python tools/pdfium_runtime.py <wheel>. Use -Offline with a populated cache. Development builds copy external DLLs into sdk/bin for testing. **Only distribute the integration ZIP in dist.** The packager uses an allowlist and embeds SHA256.json. Actions builds and checks the package on main, version tags, PRs and manual runs. Publishing a release is separate. CI does not replace hardware endurance tests.
 
 ## License
 

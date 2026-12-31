@@ -50,13 +50,16 @@ struct Device {
     ComPtr<ID3D11Buffer> constants;
     char name[160]{};
     LUID luid{};
-    ~Device(){av_buffer_unref(&av);}
+    // Texture-only slides can use a native multithread-protected device.
+    ComPtr<ID3D11Device> native;
+    ComPtr<ID3D11DeviceContext> immediate;
+    ~Device(){if(av)av_buffer_unref(&av);}
     struct Lock {
         AVD3D11VADeviceContext* hw;
-        explicit Lock(Device& device):hw(device.hw){hw->lock(hw->lock_ctx);}
-        ~Lock(){hw->unlock(hw->lock_ctx);}
+        explicit Lock(Device& device):hw(device.hw){if(hw)hw->lock(hw->lock_ctx);}
+        ~Lock(){if(hw)hw->unlock(hw->lock_ctx);}
     };
-    void open(){
+    void open(bool withMedia){
         ComPtr<IDXGIFactory1> factory;
         check(CreateDXGIFactory1(IID_PPV_ARGS(&factory)));
         ComPtr<ID3D11Device> chosen;
@@ -82,12 +85,18 @@ struct Device {
             WideCharToMultiByte(CP_UTF8,0,desc.Description,-1,name,sizeof(name),nullptr,nullptr);
         }
         if(!chosen)throw std::runtime_error("no D3D11 video adapter");
-        av=av_hwdevice_ctx_alloc(AV_HWDEVICE_TYPE_D3D11VA);
-        if(!av)throw std::bad_alloc();
-        hw=static_cast<AVD3D11VADeviceContext*>(reinterpret_cast<AVHWDeviceContext*>(av->data)->hwctx);
-        hw->device=chosen.Detach();
-        if(av_hwdevice_ctx_init(av)<0)throw std::runtime_error("FFmpeg D3D11VA");
-        d=hw->device;ctx=hw->device_context;
+        if(!withMedia){
+            native=chosen;
+            native->GetImmediateContext(&immediate);
+            d=native.Get();ctx=immediate.Get();
+        }else{
+            av=av_hwdevice_ctx_alloc(AV_HWDEVICE_TYPE_D3D11VA);
+            if(!av)throw std::bad_alloc();
+            hw=static_cast<AVD3D11VADeviceContext*>(reinterpret_cast<AVHWDeviceContext*>(av->data)->hwctx);
+            hw->device=chosen.Detach();
+            if(av_hwdevice_ctx_init(av)<0)throw std::runtime_error("FFmpeg D3D11VA");
+            d=hw->device;ctx=hw->device_context;
+        }
         auto compile=[](const char* entry,const char* profile){
             ComPtr<ID3DBlob> code,err;
             HRESULT hr=D3DCompile(shader,sizeof(shader)-1,nullptr,nullptr,nullptr,entry,profile,D3DCOMPILE_OPTIMIZATION_LEVEL3,0,&code,&err);
@@ -212,27 +221,33 @@ struct Scene {
         }
     }
     void render(Device& g,const Input* in,uint8_t* out,Slot* shared){
-        Device::Lock lock(g);
         auto c=g.ctx;
-        auto dest=shared?shared->texture.Get():target.Get();
-        auto view=shared?shared->view.Get():rtv.Get();
-        c->CopyResource(dest,background.Get());
-        c->OMSetRenderTargets(1,&view,nullptr);
-        c->OMSetBlendState(g.blend.Get(),nullptr,~0u);
-        D3D11_VIEWPORT viewport{0,0,float(w),float(h),0,1};
-        c->RSSetViewports(1,&viewport);
-        c->IASetInputLayout(nullptr);c->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-        c->VSSetShader(g.vs.Get(),nullptr,0);c->PSSetShader(g.ps.Get(),nullptr,0);
-        c->PSSetSamplers(0,1,g.sampler.GetAddressOf());
-        c->PSSetConstantBuffers(0,1,g.constants.GetAddressOf());
-        for(size_t i=0;i<layers.size();i++)layers[i].bind(g,in[i]);
-        c->OMSetRenderTargets(0,nullptr,nullptr);
-        if(!out)return;
-        if(!staging)staging=g.tex(w,h,DXGI_FORMAT_R8G8B8A8_UNORM,0,nullptr,0,true);
-        c->CopyResource(staging.Get(),dest);
         D3D11_MAPPED_SUBRESOURCE mapped{};
-        check(c->Map(staging.Get(),0,D3D11_MAP_READ,0,&mapped));
-        for(UINT row=0;row<h;row++)memcpy(out+size_t(row)*w*4,(const uint8_t*)mapped.pData+size_t(row)*mapped.RowPitch,4*w);
+        {
+            Device::Lock lock(g);
+            auto dest=shared?shared->texture.Get():target.Get();
+            auto view=shared?shared->view.Get():rtv.Get();
+            c->CopyResource(dest,background.Get());
+            c->OMSetRenderTargets(1,&view,nullptr);
+            c->OMSetBlendState(g.blend.Get(),nullptr,~0u);
+            D3D11_VIEWPORT viewport{0,0,float(w),float(h),0,1};
+            c->RSSetViewports(1,&viewport);
+            c->IASetInputLayout(nullptr);c->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+            c->VSSetShader(g.vs.Get(),nullptr,0);c->PSSetShader(g.ps.Get(),nullptr,0);
+            c->PSSetSamplers(0,1,g.sampler.GetAddressOf());
+            c->PSSetConstantBuffers(0,1,g.constants.GetAddressOf());
+            for(size_t i=0;i<layers.size();i++)layers[i].bind(g,in[i]);
+            c->OMSetRenderTargets(0,nullptr,nullptr);
+            if(!out)return;
+            if(!staging)staging=g.tex(w,h,DXGI_FORMAT_R8G8B8A8_UNORM,0,nullptr,0,true);
+            c->CopyResource(staging.Get(),dest);
+            check(c->Map(staging.Get(),0,D3D11_MAP_READ,0,&mapped));
+        }
+        // Only this compositor owns staging. Do not stall FFmpeg's immediate
+        // context while copying a mapped 8 MiB frame into the host buffer.
+        if(mapped.RowPitch==4*w)memcpy(out,mapped.pData,size_t(w)*h*4);
+        else for(UINT row=0;row<h;row++)memcpy(out+size_t(row)*w*4,(const uint8_t*)mapped.pData+size_t(row)*mapped.RowPitch,4*w);
+        Device::Lock lock(g);
         c->Unmap(staging.Get(),0);
     }
 };

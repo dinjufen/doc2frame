@@ -174,6 +174,38 @@ impl SingleThreadedDispatcher {
         regions: &mut Regions<'_>,
         use_src_over: bool,
     ) {
+        // doc2frame: filtered slides need ordered recording and filter passes.
+        // Within a target, disjoint rows can use independent depth buffers.
+        // Scope workers to this call so unloading the DLL cannot race a pool.
+        #[cfg(all(feature = "multithreading", target_os = "windows"))]
+        if regions.row_count() * usize::from(bucketer.width()) >= 120_000 {
+            let workers = std::thread::available_parallelism().map_or(1, |n| n.get()).min(6);
+            if workers > 1 {
+                let queue = std::sync::Mutex::new(regions.bands());
+                let paint = || {
+                    let mut fine = Fine::<S, F>::new(simd, bucketer.width());
+                    let mut depth = DepthBuffer::new(bucketer.width());
+                    loop {
+                        let band = queue.lock().unwrap().next();
+                        let Some(rows) = band else { break };
+                        for row in rows {
+                            rasterize_region::<S, F>(&mut fine, &mut depth, row, bucketer, resources, use_src_over);
+                        }
+                    }
+                };
+                std::thread::scope(|scope| {
+                    for _ in 1..workers {
+                        // The caller drains remaining bands even if the OS
+                        // cannot supply another worker.
+                        if std::thread::Builder::new().spawn_scoped(scope, &paint).is_err() {
+                            break;
+                        }
+                    }
+                    paint();
+                });
+                return;
+            }
+        }
         // TODO: Reuse fine and depth buffer across targets?
         let mut fine = Fine::<S, F>::new(simd, bucketer.width());
         let mut depth = DepthBuffer::new(bucketer.width());

@@ -445,3 +445,17 @@ pub unsafe extern "C" fn core_video_uv(h:*const std::ffi::c_void,id:u32,w:u32,he
 }
 #[cfg(windows)]
 mod windows_emf;
+
+// Static SDK metadata. This path never advances the show or activates media.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn core_metadata(h: *const std::ffi::c_void, pages: *mut u32, aspect: *mut f64) -> i32 {
+    guarded(|| {
+        let c = unsafe { &*h.cast::<Core>() };
+        let size = c.doc.slide_size;
+        unsafe {
+            *pages = c.doc.slides.len() as u32;
+            *aspect = size.width / size.height;
+        }
+        0
+    })
+}

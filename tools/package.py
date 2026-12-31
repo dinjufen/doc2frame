@@ -1,5 +1,6 @@
 """Build the integration ZIP from an allowlist. Never archive the build tree."""
 from pathlib import Path
+import pdfium_runtime as pdfium
 import argparse, hashlib, json, os, re, zipfile
 os.chdir(Path(__file__).resolve().parents[1])
 parser = argparse.ArgumentParser()
@@ -14,7 +15,7 @@ dest.parent.mkdir(exist_ok=True)
 files = {}
 for k in ["README.md", "README.en.md", "LICENSE", "THIRD-PARTY.md", "VERSION"]:
     files[k] = Path(k).read_bytes()
-for k in ["bin/decksdk.dll","bin/DeckPreview.exe","bin/deck-font.exe","lib/decksdk.lib",
+for k in ["bin/decksdk.dll","bin/"+pdfium.NAME,"bin/DeckPreview.exe","bin/deck-font.exe","lib/decksdk.lib",
           "Cargo.lock","dependencies.json"]:
     files[k] = ((runtime if k.startswith(("bin/","lib/")) else root)/k).read_bytes()
 for folder in ["include","lib/cmake","examples/consumer","notices","bin/fonts"]:
@@ -22,16 +23,29 @@ for folder in ["include","lib/cmake","examples/consumer","notices","bin/fonts"]:
         if f.is_file():
             assert not f.is_symlink()
             files[f.relative_to(root).as_posix()] = f.read_bytes()
+if hashlib.sha256(files["bin/"+pdfium.NAME]).hexdigest() != pdfium.DLL:
+    raise ValueError("unapproved PDFium build")
+notices = runtime/"bin/pdfium-notices"
+for f in notices.rglob("*"):
+    if f.is_file() and not f.is_symlink():
+        files[f.relative_to(runtime).as_posix()] = f.read_bytes()
+assert "bin/pdfium-notices/BUILD_LICENSES/pdfium.txt" in files
+assert all(("d2f_"+name).encode() in files["bin/decksdk.dll"]
+           for name in ("open","close","render_page","aspect","goto","next","prev","info","release_pdfium","set_pdf_sampling","version"))
 inventory = json.loads(files["dependencies.json"])
 for item in inventory:
     if item["package"] == "deckcore":
         item["texts"] = ["LICENSE"]
     assert item["texts"] and all(any(k==p or k.startswith(p+'/') for k in files) for p in item["texts"]), item
+inventory.append(dict(package="PDFium",version="161.0.8216.0", sha256=pdfium.DLL, license="BSD-3-Clause AND LicenseRef-PDFium-ThirdParty",
+                      repository="https://pdfium.googlesource.com/pdfium/",
+                      source=pdfium.URL, texts=["bin/pdfium-notices"]))
 abi = json.loads(files["notices/rc2b-abi.json"])
+abi["additional"] += ["d2f_"+s for s in ("aspect","close","goto","info","next","open","prev","release_pdfium","render_page","set_pdf_sampling","version")]
 abi["dll"] = hashlib.sha256(files["bin/decksdk.dll"]).hexdigest()
-files["notices/rc2b-abi.json"] = json.dumps(abi,indent=2).encode()
+files["notices/current-abi.json"] = json.dumps(abi,indent=2).encode()
 files["dependencies.json"] = json.dumps(inventory,indent=2).encode()
-allowed = {"bin/decksdk.dll","bin/DeckPreview.exe","bin/deck-font.exe","lib/decksdk.lib"}
+allowed = {"bin/decksdk.dll","bin/"+pdfium.NAME,"bin/DeckPreview.exe","bin/deck-font.exe","lib/decksdk.lib"}
 for k,b in files.items():
     if b.startswith((b"MZ",b"!<arch>")) or k.lower().endswith((".exe",".lib",".dll",".exp",".pdb",".obj",".a",".so",".zip",".tar",".gz",".pptx",".mp4")):
         if k not in allowed:

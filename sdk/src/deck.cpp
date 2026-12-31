@@ -14,11 +14,60 @@
 #include <condition_variable>
 #include <memory>
 #include <mutex>
+#include <filesystem>
+#include <delayimp.h>
+#include <string_view>
+
+extern "C" IMAGE_DOS_HEADER __ImageBase;
+namespace {
+std::filesystem::path sdkDirectory(){
+    wchar_t path[32768];
+    DWORD len=GetModuleFileNameW(reinterpret_cast<HMODULE>(&__ImageBase),path,32768);
+    if(!len||len>=32768)throw std::runtime_error("SDK path");
+    return std::filesystem::path(path).parent_path();
+}
+
+// Resolve the entire delay-import table before starting any worker. A missing
+// or incomplete media installation must never raise SEH on a decoder thread.
+bool mediaAvailable(){
+    static const bool ready=[]{
+        auto dir=sdkDirectory();
+        for(auto name:{"avutil-60.dll","swresample-6.dll","swscale-9.dll","avcodec-62.dll","avformat-62.dll"}){
+            auto path=dir/name;
+            HMODULE module=LoadLibraryExW(path.c_str(),nullptr,
+                LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR|LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+            if(!module)module=LoadLibraryExA(name,nullptr,LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+            if(!module)return false;
+            HRESULT hr=__HrLoadAllImportsForDll(name);
+            FreeLibrary(module);
+            if(FAILED(hr))return false;
+        }
+        return true;
+    }();
+    return ready;
+}
+}
+
 
 namespace {
 using Clock=std::chrono::steady_clock;
 using us=std::chrono::microseconds;
 struct Track {uint32_t id,video;int64_t delay;const uint8_t* bytes;size_t len;int64_t begin,tail;uint32_t times,pages;};
+// Some producers store only a filename in an embedded media part.
+// Recognize text stubs without opening a path or suppressing codec errors
+// for corrupt binary payloads. These parts have no playable bytes.
+static bool filenameOnly(const Track& t){
+    if(!t.bytes||t.len<5||t.len>512)return false;
+    std::string_view s(reinterpret_cast<const char*>(t.bytes),t.len);
+    while(!s.empty()&&(s.back()=='\r'||s.back()=='\n'))s.remove_suffix(1);
+    auto dot=s.rfind('.');
+    if(!dot||dot==s.npos||s.find_first_of("/\\:")!=s.npos)return false;
+    for(unsigned char c:s)if(c<32||c==127)return false;
+    auto ext=s.substr(dot);
+    for(std::string_view known:{".avi",".mp3",".mp4",".m4a",".mov",".wav",".aac",".wma",".wmv",".webm",".mkv",".ogg",".flac"})
+        if(ext.size()==known.size()&&!_strnicmp(ext.data(),known.data(),ext.size()))return true;
+    return false;
+}
 struct Texture {uint32_t id,w,h;const uint8_t* pixels;};
 struct Info {
     uint32_t page,pages,step,steps,playing,ended;
@@ -83,7 +132,7 @@ struct ds_player {
         AVCodecContext* ctx=nullptr;
         const uint8_t* bytes=nullptr;
         size_t size=0;
-        void clear(){avcodec_free_context(&ctx);bytes=nullptr;size=0;}
+        void clear(){if(ctx)avcodec_free_context(&ctx);bytes=nullptr;size=0;}
         ~CachedVideo(){clear();}
     } codecs[4];
     void clearCodecs(){for(auto& c:codecs)c.clear();}
@@ -173,7 +222,7 @@ struct ds_player {
                 }
                 if(tick!=never&&tick<=pts+1){
                     if(tick==length)tick=never;
-                    else tick=std::min(length,av_rescale_rnd(++index,1000000,cfg.animation_fps,AV_ROUND_DOWN));
+                    else tick=std::min(length,(++index * 1000000) / cfg.animation_fps);
                 }
                 lk.unlock();
                 gpu::Input layer{m.tracks[0].id,current.w,current.h,current.data.data(),current.surface.get()};
@@ -321,6 +370,24 @@ struct ds_player {
         int rc=core_move(doc,op,page,&m);
         if(!rc&&skip&&old.step<m.step&&!m.playing&&m.page==old.page&&m.step==m.steps)
             rc=core_move(doc,op,page,&m);
+        Track missing[8]{};
+        size_t absent=0;
+        if(!rc&&m.count){
+            uint32_t kept=0;
+            const auto playing=m.count;
+            for(uint32_t i=0;i<playing;i++){
+                auto t=m.tracks[i];
+                if(filenameOnly(t))missing[absent++]=t;
+                else m.tracks[kept++]=t;
+            }
+            if(absent){
+                // Entries following count are inactive click targets, not
+                // autoplay tracks. Never promote them to the decoder slot.
+                m.count=kept;
+                if(kept)for(uint32_t i=playing;i<8&&m.tracks[i].bytes;i++)m.tracks[kept++]=m.tracks[i];
+                while(kept<8)m.tracks[kept++]={};
+            }
+        }
         const bool hadCarry=!objects.empty();
         {
             std::lock_guard lk(mu);
@@ -358,11 +425,27 @@ struct ds_player {
         if(m.ended){event(DS_END);return DS_OK;}
         if(op==0)event(DS_OPEN);
         if((m.flags&1)||!m.playing)event(DS_PAGE);
+        for(size_t i=0;i<absent;++i){
+            if(listener){
+                auto o=std::make_unique<Object>();
+                o->src=missing[i];o->phase=DS_FAILED;o->stub=true;
+                auto failed=o.get();
+                {std::lock_guard lk(mu);objects.push_back(std::move(o));}
+                notifyObject(*failed,DS_OBJ_ERROR,DS_DECODE_ERROR);
+            }
+            if(logger){CallbackScope scope;logger(cfg.user,DS_ERROR,DS_DECODE_ERROR,
+                "Embedded media contains a filename only. Re-embed the original media.");}
+        }
+        if((m.count || m.tracks[0].bytes) && !mediaAvailable()){
+            if((cfg.video || textureCb) && (!textureCb || ensureDevice()))output(draw(0));
+            event(DS_ERROR,DS_UNSUPPORTED);
+            return DS_UNSUPPORTED;
+        }
         if(textureCb){
             try{if(!ensureDevice())return DS_UNSUPPORTED;}
             catch(...){triedDevice=false;return DS_UNSUPPORTED;}
         }
-        if(!m.playing||m.count||(m.flags&1))output(draw(0));
+        if(!m.playing||m.count||absent||(m.flags&1))output(draw(0));
         if(m.playing||carry){
             {std::lock_guard lk(mu);state.phase=DS_BUFFERING;}
             try {
@@ -545,3 +628,5 @@ int ds_destroy(ds_player* p){
     int rc=ds_close(p);if(!rc)delete p;return rc;
 }
 }
+
+#include "document.inl"
