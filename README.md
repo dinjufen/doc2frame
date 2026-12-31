@@ -47,7 +47,7 @@ DeckPreview.exe 的文件选择器仍仅支持演示文稿。需要动画步进�
 |解封装、音视频解码|avformat-62.dll、avcodec-62.dll、avutil-60.dll|
 |重采样和像素转换|swresample-6.dll、swscale-9.dll|
 
-[参考 FFmpeg 构建](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-17-12-44) 使用 win64 LGPL shared 8.1 系列。请从可信来源取得同一构建的整套库，避免覆盖其他应用的 DLL。源码和集成包均不附带 FFmpeg 二进制。
+[CI 使用的 FFmpeg 构建](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-11-30-12-45) 使用 win64 LGPL shared 8.1 系列。请从可信来源取得同一构建的整套库，避免覆盖其他应用的 DLL。源码和集成包均不附带 FFmpeg 二进制。
 
 ## 接入 C / C++
 

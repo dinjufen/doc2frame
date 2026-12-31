@@ -47,7 +47,7 @@ DeckPreview.exe still opens presentations only. Use ds_* for animation steps, te
 |Demuxing and decoding|avformat-62.dll, avcodec-62.dll, avutil-60.dll|
 |Resampling and pixel conversion|swresample-6.dll, swscale-9.dll|
 
-The [reference build](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-17-12-44) uses the win64 LGPL shared 8.1 series. Obtain libraries from a trusted source. Do not overwrite another application's DLLs. Neither distribution includes FFmpeg binaries.
+The [CI build](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-11-30-12-45) uses the win64 LGPL shared 8.1 series. Obtain libraries from a trusted source. Do not overwrite another application's DLLs. Neither distribution includes FFmpeg binaries.
 
 ## Integrate with C and C++
 

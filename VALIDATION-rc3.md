@@ -57,9 +57,11 @@ P95 达标，两轮均无翻页错误。早期候选两轮 P95 为 108.73 和 10
 
 ## 交付与复核
 
+CI 原先固定的 FFmpeg 每日构建已下线。CI 已改用锁定散列的 8.1 系列月末构建。本机媒体回归使用的原构建信息保留在 `sdk/notices/media-runtime.json`。更新下载链接并重打包后，逐项比对仅两份 README 和 SHA256.json 有变化。
+
 Rust 14/14。独立 C11、C++17 工程，旧 C ABI 1 导出序号，旋转、通道、页码、缩略图、并发与无 FFmpeg 静态运行通过。仅发布源码与 Windows x64 集成 ZIP。包含 PDFium、字体和许可材料。媒体播放需自行配备 FFmpeg 共享库。DeckPreview 仅打开演示文稿，PDF 使用统一 SDK 接口。仅限可信输入，不支持 PDF 密码输入、脚本或交互表单。
 
-- 集成 ZIP SHA-256 `f11c0847f256fffce0d6fb7b28e6d986a23b82ff9265b78d06bc12a35f8016a1`
+- 集成 ZIP SHA-256 `bc822528025caf08078bdc5b6a97c0b9bf963cb03d5ac887b0aaa222ae4fabbb`
 - decksdk.dll SHA-256 `c6b39d4104d75c501976fae446ac6560abd3afc3ad9e2b48f722b63aa6f55139`
 
 [构建说明](README.md)包含集成检查。全量回归使用本地冻结数据及硬件。公开仓库仅提供样本散列和检查工具，不含原始商业文件或逐页截图。PDF 检查顺序为 `tools/pdf_regression.py`、`tools/pdf_reference.py`、`tools/pdf_content.py`，参数及额外依赖见各文件头。使用 `tools/pdf_cycles.cpp` 构建独立进程，分别执行两次 `pdf_cycles.exe sample.pdf 2000 --heap`，将两个 CSV 传给 `tools/pdf_memory.py`。测试用解析器不进入 SDK 或集成包。
