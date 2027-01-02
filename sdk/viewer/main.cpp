@@ -115,15 +115,37 @@ struct View {
         Surface::check(dc->CreateBitmapFromDxgiSurface(image.Get(),&p,&bitmap));
         frame=bitmap;rt=dc;bound=src.device;
     }
+    bool rebuildTarget=false;
+    unsigned failedTargets=0,recoveredTargets=0;
+    ULONGLONG retryTargetAt=0;
+    void targetFailed(){
+        resetTarget();
+        // Avoid thrashing swap chains while a display is disconnected.
+        retryTargetAt=GetTickCount64()+min(500u,25u<<min(failedTargets,4u));
+        if(++failedTargets==6)++e.surface.errors;
+    }
+    void displayChanged(){
+        // Defer graphics work until paint. A display topology change must
+        // not seek the document, discard the image or restart PCM.
+        rebuildTarget=true;retryTargetAt=0;
+        invalidate();
+    }
     bool target(){
         lock_guard l(e.frameLock);
+        if(GetTickCount64()<retryTargetAt)return false;
+        if(rebuildTarget){
+            rebuildTarget=false;
+            resetTarget();
+            e.surface.cache.clear();
+            if(e.surface.context)e.surface.context->Flush();
+        }
         if(rt&&bound.Get()==e.surface.device.Get())return true;
         resetTarget();
         RECT r;GetClientRect(win,&r);
         if(!r.right||!r.bottom)return false;
         if(e.surface.device){
             try{bind(r.right,r.bottom);}
-            catch(...){resetTarget();++e.surface.errors;e.error=DS_INTERNAL;return false;}
+            catch(...){targetFailed();return false;}
         }else{
             ComPtr<ID2D1HwndRenderTarget> initial;
             if(FAILED(factory->CreateHwndRenderTarget(RenderTargetProperties(),HwndRenderTargetProperties(win,SizeU(r.right,r.bottom)),&initial)))return false;
@@ -295,8 +317,11 @@ struct View {
         label((e.error?L"错误":phase())+Str(tm),{ww-164,hh-42,ww-13,hh},13,e.error?0xa3381d:teal,true,2);
         auto result=rt->EndDraw();
         l.unlock(); // Present can block independently of texture and PCM delivery.
-        if(FAILED(result)||(chain&&FAILED(chain->Present(0,0)))){++e.surface.errors;resetTarget();}
-        else if(have&&newFrame){++drawn;newFrame=false;}
+        if(FAILED(result)||(chain&&FAILED(chain->Present(0,0))))targetFailed();
+        else{
+            if(failedTargets){++recoveredTargets;failedTargets=0;retryTargetAt=0;}
+            if(have&&newFrame){++drawn;newFrame=false;}
+        }
         EndPaint(win,&ps);
     }
     bool newFrame=false;
@@ -498,6 +523,18 @@ static LRESULT CALLBACK proc(HWND h,UINT msg,WPARAM w,LPARAM l){
     case WM_GETMINMAXINFO:{
         auto m=(MINMAXINFO*)l;auto dpi=GetDpiForWindow(h);
         m->ptMinTrackSize={MulDiv(870,dpi,96),MulDiv(556,dpi,96)};return 0;}
+    case WM_DISPLAYCHANGE:
+        if(v.win){
+            v.displayChanged();
+            if(v.e.sound.failed||v.e.sound.lost)v.e.sound.requestRepair(true);
+        }
+        return 0;
+    case WM_POWERBROADCAST:
+        if(w==PBT_APMSUSPEND)v.e.send({SuspendPlayback});
+        if(w==PBT_APMRESUMEAUTOMATIC||w==PBT_APMRESUMESUSPEND){
+            v.e.send({WakePlayback});v.displayChanged();
+        }
+        return TRUE;
     case WM_SIZE:if(v.win&&w!=SIZE_MINIMIZED)v.resize();return 0;
     case WM_DPICHANGED:{auto r=(RECT*)l;SetWindowPos(h,nullptr,r->left,r->top,r->right-r->left,r->bottom-r->top,SWP_NOZORDER|SWP_NOACTIVATE);v.resize();return 0;}
     case WM_PAINT:v.paint();return 0;

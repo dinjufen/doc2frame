@@ -53,7 +53,22 @@ struct Device {
     // Texture-only slides can use a native multithread-protected device.
     ComPtr<ID3D11Device> native;
     ComPtr<ID3D11DeviceContext> immediate;
-    ~Device(){if(av)av_buffer_unref(&av);}
+    void flushIdle() noexcept {
+        if(!ctx)return;
+        // Only after the last worker has stopped. Drop deferred references
+        // before asking the driver to discard its unused allocations.
+        ctx->ClearState();
+        ctx->Flush();
+        ComPtr<IDXGIDevice3> dxgi;
+        if(SUCCEEDED(d->QueryInterface(IID_PPV_ARGS(&dxgi))))dxgi->Trim();
+    }
+    ~Device(){
+        if(ctx){
+            vs.Reset();ps.Reset();sampler.Reset();blend.Reset();constants.Reset();
+            flushIdle();
+        }
+        if(av)av_buffer_unref(&av);
+    }
     struct Lock {
         AVD3D11VADeviceContext* hw;
         explicit Lock(Device& device):hw(device.hw){if(hw)hw->lock(hw->lock_ctx);}

@@ -1,10 +1,20 @@
 # doc2frame
 
-[简体中文](README.md) · [Download prerelease](https://github.com/dinjufen/doc2frame/releases/tag/v1.0.0-rc3) · [Builds](https://github.com/dinjufen/doc2frame/actions/workflows/package.yml)
+[简体中文](README.md) · [Download prerelease](https://github.com/dinjufen/doc2frame/releases/tag/v1.0.0-rc4) · [Builds](https://github.com/dinjufen/doc2frame/actions/workflows/package.yml)
 
 Render local PDFs and slides as static pages or play presentations with video and audio. Step through animations, control media objects and send CPU pixels or D3D11 shared textures to your own application. PowerPoint, a browser and Node.js are unnecessary at runtime.
 
-**Windows x64 · 1.0.0-rc3**, prerelease. This tree supports PDF, PPTX and limited legacy PPT. Only open trusted files in this in-process SDK. Word, Excel, macOS and the OBS plugin are outside this build.
+**Windows x64 · 1.0.0-rc4**, prerelease. This tree supports PDF, PPTX and limited legacy PPT. Only open trusted files in this in-process SDK. Word, Excel, macOS and the OBS plugin are outside this build.
+
+[Changes](CHANGELOG.md) · [Acceptance criteria](ACCEPTANCE.md) · [RC4 validation](https://github.com/dinjufen/doc2frame/blob/v1.0.0-rc4/VALIDATION-rc4.md) · [Roadmap](ROADMAP.md)
+
+## Playback and recovery in RC4
+
+Open a presentation as usual. The viewer schedules frames by source timestamps and supports per-video pause, resume, stop, replay and gain. It rebinds the render target after a display change. On wake it resumes only the same playback generation it paused for suspend. A manual pause stays in effect.
+
+- Real-time shared texture output uses three slots. Keep the last copied image while the device is blocked. Stale pictures are skipped on recovery and individual video layers may catch up at different times. Playback has no additional 24 fps cap.
+- The SDK uses bounded read-ahead for video with audio. The viewer holds up to 40 ms of PCM while rebuilding XAudio2. A lost audio endpoint or a GPU stall can still cause silence, a frozen image or dropped frames.
+- When upgrading from RC3, replace the DLL, import library and viewer together. Public headers and all 43 export ordinals are compatible. Library names, CMake targets and headers retain the legacy DeckSDK name. See VERSION for the release number.
 
 ## Static document API
 

@@ -18,7 +18,7 @@ struct Soak {
         Str path=file+mode+L".csv";
         log=_wfopen(path.c_str(),L"w");
         if(!log){PostMessage(v.win,WM_CLOSE,0,0);return;}
-        fputs("status,ms,page,phase,position_us,jumps,gpu,drawn,hw,sw,skipped,readbacks,retired,errors,samples,drops,private,local,handles,cpu,starts,loops,finish_ms,max_video_gap_ms,realignments,held_us,lag_us,reused,decode_us,compose_us,output_us,frame_lock_ms,queue_peak,throttled,max_audio_gap_ms,pcm_gaps,max_av_pts_us,last_av_pts_us,injected,watchdog_gap_ms\n",log);
+        fputs("status,ms,page,phase,position_us,jumps,gpu,drawn,hw,sw,skipped,readbacks,retired,errors,samples,drops,private,local,handles,cpu,starts,loops,finish_ms,max_video_gap_ms,realignments,held_us,lag_us,reused,decode_us,compose_us,output_us,frame_lock_ms,queue_peak,throttled,max_audio_gap_ms,pcm_gaps,max_av_pts_us,last_av_pts_us,injected,watchdog_gap_ms,entry_av_us,consume_ms,delivered,uploads,composed\n",log);
         entered=GetTickCount64();v.e.sound.mute();
         watchdog=jthread([this](stop_token token){
             auto last=GetTickCount64();
@@ -42,10 +42,11 @@ struct Soak {
             g.hardware_frames,g.software_frames,g.skipped_frames,t.readbacks,t.retired,t.errors+e.surface.errors.load()+e.faults.load(),
             e.samples.load(),e.sound.drops.load(),v.mem,m.CurrentUsage/1048576.,handles,v.cpu,e.starts.load(),e.loops.load(),
             e.finishMs.load(),e.maxGap.load());
-        fprintf(log,",%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%u,%u,%llu,%u,%llu,%lld,%u,%llu\n",
+        fprintf(log,",%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%u,%u,%llu,%u,%llu,%lld,%u,%llu,%llu,%llu,%llu,%llu,%llu\n",
             c.resets,c.held_us,c.max_lag_us,c.decodes_reused,c.max_decode_us,c.max_compose_us,c.max_output_us,e.maxLock.load(),
             e.sound.maxQueued.load(),e.sound.throttled.load(),e.sound.maxSilence.load(),e.pcmGaps.load(),
-            e.maxAV.load(),e.lastAV.load(),e.injected.load(),schedulerGap.load());
+            e.maxAV.load(),e.lastAV.load(),e.injected.load(),schedulerGap.load(),
+            e.maxEntryAV.load(),e.maxConsume.load(),t.delivered,t.uploads,g.composed_frames);
         fflush(log);last=now;
     }
     void done(bool pass,ULONGLONG now){

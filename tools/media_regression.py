@@ -1,6 +1,8 @@
 """Windows x64. Exercise missing media and transient callback stalls against a local SDK.
 Arguments: decksdk.dll, dual-video test deck, PPTX with two filename-only media parts.
-Use --stress for the real-time dual test only. Requires the local playback fixtures.
+Use --stress for the original 79 ms delays or --readback-spike for 112 ms.
+The latter exercises a scheduling miss exceeding three frame intervals.
+Both require the same local dual-video fixture and keep all 300 frames.
 """
 import ctypes as c
 from pathlib import Path
@@ -31,7 +33,7 @@ def check(rc):
         raise RuntimeError(rc)
 
 
-def run(dll, path, mode):
+def run(dll, path, mode, delay_ms=79):
     sdk = c.CDLL(str(dll.resolve()))
     player = H()
     frames, pcm, failed, errors, traces, done, ended = [], [], [], [], [], [], []
@@ -47,7 +49,7 @@ def run(dll, path, mode):
             stalled.add(t)
             # One transient missed deadline. The callback contract still
             # requires normal clients to return immediately.
-            time.sleep(.079)
+            time.sleep(delay_ms / 1000)
 
     @audio
     def sound(_, buf, n, t):
@@ -120,6 +122,8 @@ def run(dll, path, mode):
                   traces=traces, injected=len(stalled))
     if mode != 'stub':
         result['elapsed'] = round(elapsed, 4)
+    if mode == 'stress':
+        result['delay_ms'] = delay_ms
     print(json.dumps(result), flush=True)
     assert not errors
     if mode != 'stress':
@@ -139,8 +143,8 @@ def run(dll, path, mode):
 
 if __name__ == '__main__':
     dll, dual = map(Path, sys.argv[1:3])
-    if sys.argv[3] == '--stress':
-        run(dll, dual, 'stress')
+    if sys.argv[3] in ('--stress', '--readback-spike'):
+        run(dll, dual, 'stress', 112 if sys.argv[3]=='--readback-spike' else 79)
     else:
         run(dll, Path(sys.argv[3]), 'stub')
         with tempfile.TemporaryDirectory() as work:

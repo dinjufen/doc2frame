@@ -48,7 +48,9 @@ struct Decoder {
     bool canRecycle=false;
     std::atomic<uint64_t>* reuseCount=nullptr;
     std::atomic<uint64_t>* decodePeak=nullptr;
+    std::atomic<bool>* deviceStalled=nullptr;
     bool audioAhead=false;
+    int64_t discardBefore=0;
     AVCodecContext *video=nullptr,*audio=nullptr;
     SwsContext* scale=nullptr;
     SwrContext* swr=nullptr;
@@ -108,7 +110,9 @@ struct Decoder {
         if(device&&type==AVMEDIA_TYPE_VIDEO&&(codec->codec_id==AV_CODEC_ID_H264||codec->codec_id==AV_CODEC_ID_HEVC)&&
            (codec->pix_fmt==AV_PIX_FMT_YUV420P||codec->pix_fmt==AV_PIX_FMT_NONE)){
             codec->hw_device_ctx=av_buffer_ref(device);
-            codec->extra_hw_frames=8;
+            // Isolated playback queues four pictures, retains the last
+            // displayed picture and can have one more waiting to enqueue.
+            codec->extra_hw_frames=audioAhead?6:8;
             codec->thread_count=1;
             codec->get_format=[](AVCodecContext* c,const AVPixelFormat* list){
                 AVPixelFormat cpu=AV_PIX_FMT_NONE;
@@ -172,11 +176,23 @@ struct Decoder {
         };
         auto feed=[&](int idx,AVCodecContext* codec,AVPacket* packet){
             auto stamp=std::chrono::steady_clock::now();
-            need(avcodec_send_packet(codec,packet)>=0);
+            // While catching up after a device stall, skip only non-reference
+            // pictures already behind the presentation clock. Use packet PTS,
+            // not decode order. Restore the policy even for a recycled codec.
+            const auto saved=codec->skip_frame;
+            if(idx==v&&discardBefore>0&&packet&&packet->pts!=AV_NOPTS_VALUE){
+                const auto pts=av_rescale_q(packet->pts,fmt->streams[v]->time_base,AVRational{1,1000000});
+                if(pts>=zero&&pts<=1000000000000LL&&zero>=-1000000000000LL&&
+                   pts-zero<discardBefore)codec->skip_frame=AVDISCARD_NONREF;
+            }
+            auto sent=avcodec_send_packet(codec,packet);
+            codec->skip_frame=saved;
+            need(sent>=0);
             while(!cancel){
                 int r=avcodec_receive_frame(codec,f);
                 if(decodePeak&&idx==v){
                     uint64_t dt=std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-stamp).count();
+                    if(dt>=250000&&deviceStalled&&codec->hw_device_ctx)deviceStalled->store(true);
                     auto prev=decodePeak->load();
                     while(dt>prev&&!decodePeak->compare_exchange_weak(prev,dt)){}
                 }
@@ -220,7 +236,7 @@ struct Decoder {
         std::deque<std::unique_ptr<AVPacket,DropPacket>> pending;
         size_t bytes=0;
         const size_t ahead=(audioAhead&&a>=0&&v>=0)
-            ?size_t(std::clamp<int64_t>(1650000/std::max<int64_t>(period,1),1,120)):0;
+            ?size_t(std::clamp<int64_t>(2200000/std::max<int64_t>(period,1),1,144)):0;
         auto consume=[&]{
             auto& first=pending.front();
             bytes-=size_t(first->size);

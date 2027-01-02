@@ -46,7 +46,10 @@ def test(folder):
     meta = Path(__file__).resolve().parents[1] / 'sdk/notices'
     legacy = json.loads((meta/'abi-v1.json').read_text())['exports']
     legacy += json.loads((meta/'rc2b-abi.json').read_text())['additional']
-    for i, symbol in enumerate(sorted(legacy),1):
+    frozen = json.loads((meta/'rc3-abi.json').read_text())['ordinals']
+    assert len(frozen) == len(set(frozen)) == 43
+    assert frozen[:len(legacy)] == sorted(legacy)
+    for i, symbol in enumerate(frozen,1):
         assert c.cast(dll[i],c.c_void_p).value == c.cast(dll[symbol],c.c_void_p).value, symbol
     doc, player = c.c_void_p(), c.c_void_p()
     dll.d2f_close.restype = None
@@ -65,7 +68,7 @@ def test(folder):
         assert dll.ds_destroy(player)==0
     for lib in ['avformat-62','avcodec-62','avutil-60','swresample-6','swscale-9','doc2frame-pdfium']:
         assert not c.windll.kernel32.GetModuleHandleW(lib+'.dll'), lib
-    print('Legacy ordinal and static PPTX checks passed without PDF or media imports')
+    print('All 43 RC3 ordinals and static PPTX checks passed without PDF or media imports')
 
 
 if __name__=='__main__':

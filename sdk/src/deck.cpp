@@ -111,7 +111,8 @@ struct ds_player {
     ds_config cfg;
     void* doc=nullptr;
     std::mutex control,core,gate,mu,textureGate;
-    bool isolatedTexture=false,outputPending=false;
+    bool isolatedTexture=false;
+    unsigned outputPending=0;
     std::condition_variable wake;
     std::atomic<bool> cancel{false};
     std::thread decoderThread,compositor,dispatch;
@@ -303,6 +304,7 @@ struct ds_player {
         }
         if(decoderThread.joinable())decoderThread.join();
         if(compositor.joinable())compositor.join();
+        if(publisher.joinable())publisher.join();
         if(dispatch.joinable())dispatch.join();
         scene.reset();fast=false;if(!continuity)pool.clear();
         bool interrupted=false;
@@ -406,8 +408,13 @@ struct ds_player {
         releaseAborted();
         // The driver can retain decoder heaps as long as the video device
         // lives. On page exit only audio can survive, so the device is idle.
-        if(forceReset||(graphics&&((old.page!=m.page&&!textureCb)||FAILED(graphics->d->GetDeviceRemovedReason())))){
-            forceReset=false;clearCodecs();pool.clear();graphics.reset();triedDevice=false;
+        const bool recycle=old.page!=m.page&&(!textureCb||recycleAfterStall);
+        if(forceReset||(graphics&&(recycle||FAILED(graphics->d->GetDeviceRemovedReason())))){
+            forceReset=recycleAfterStall=false;
+            clearCodecs();pool.clear();graphics.reset();triedDevice=false;
+        }
+        else if(graphics&&textureCb&&old.media&&old.page!=m.page){
+            graphics->flushIdle();
         }
         if(hadCarry)event(objects.empty()?DS_CANCEL:DS_HANDOFF);
         const bool carry=!objects.empty();
@@ -468,6 +475,7 @@ struct ds_player {
             std::lock_guard lk(mu);
             if(on){
                 if(state.phase!=DS_PLAYING&&state.phase!=DS_BUFFERING)return DS_STATE;
+                ++commandEpoch;
                 state.position_us=position();state.phase=DS_PAUSED;timer.set(false);
             }else{
                 if(state.phase!=DS_PAUSED)return DS_STATE;
@@ -480,6 +488,7 @@ struct ds_player {
     }
     void close(){
         stop();
+        recycleAfterStall=false;
         clearCodecs();pool.clear();graphics.reset();triedDevice=false;
         if(doc){
             core_free(doc);doc=nullptr;

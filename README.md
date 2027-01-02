@@ -1,10 +1,20 @@
 # doc2frame
 
-[English](README.en.md) · [预发布下载](https://github.com/dinjufen/doc2frame/releases/tag/v1.0.0-rc3) · [构建记录](https://github.com/dinjufen/doc2frame/actions/workflows/package.yml)
+[English](README.en.md) · [预发布下载](https://github.com/dinjufen/doc2frame/releases/tag/v1.0.0-rc4) · [构建记录](https://github.com/dinjufen/doc2frame/actions/workflows/package.yml)
 
 doc2frame 支持本地 PDF 和演示文稿的静态渲染，也能播放演示文稿的画面及音频，适用于直播、录制和自定义播放器。宿主可以逐步播放动画，接收 CPU 像素帧或 D3D11 共享纹理，并将文稿内的音频混入自己的音频管线。运行时无需 PowerPoint、浏览器或 Node.js。
 
-**Windows x64 · 1.0.0-rc3 预发布版**。支持 PDF、PPTX 及有限的旧版 PPT。只打开可信文件，解析在进程内进行。暂无 Word、Excel、macOS 或 OBS 插件。
+**Windows x64 · 1.0.0-rc4 预发布版**。支持 PDF、PPTX 及有限的旧版 PPT。只打开可信文件，解析在进程内进行。暂无 Word、Excel、macOS 或 OBS 插件。
+
+[版本变更](CHANGELOG.md) · [验收标准](ACCEPTANCE.md) · [RC4 测试记录](https://github.com/dinjufen/doc2frame/blob/v1.0.0-rc4/VALIDATION-rc4.md) · [路线图](ROADMAP.md)
+
+## RC4 的播放与恢复
+
+直接打开演示文稿即可。预览器按源时间戳调度画面，支持单个视频暂停、继续、停止、重播及增益控制。显示拓扑变化后自动重新绑定渲染目标。系统唤醒时只恢复因挂起而暂停、且仍属于同一播放代次的文稿。手动暂停保持不变。
+
+- 实时共享纹理路径使用三个槽位。设备阻塞期间宿主可保留最后一帧，恢复后跳过过期画面。多路视频可能分批追上音频。正常播放没有额外的 24 fps 限制。
+- SDK 对含音频的视频做有界预读。预览器在 XAudio2 重建期间最多暂存 40 ms PCM。真实音频端点失效或 GPU 停摆时仍可能出现静音、画面冻结或丢帧。
+- 从 RC3 升级时，替换同一构建中的 DLL、导入库和播放器。公开头文件和 43 个导出序号保持兼容。旧名称 DeckSDK 沿用于库、CMake 目标和头文件，发行版本以 VERSION 为准。
 
 ## 统一静态页面接口
 

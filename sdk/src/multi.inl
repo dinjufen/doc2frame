@@ -44,6 +44,12 @@ void readTrack(Object& o) noexcept {
         // Reuse the flushed video codec only for this slot's immutable input.
         // The same bounded queues
         // span loop boundaries, so there is no timeline reset or extra start.
+        // A device stall at a loop boundary can prevent the demuxer from
+        // opening the next pass. Keep at most two seconds of the original
+        // contiguous PCM, local to this decoder generation.
+        std::vector<int16_t> prefix;
+        int64_t queuedUntil=0,cycle=0;
+        bool catchingUp=false;
         for(uint64_t pass=0;!o.abort&&(pass<o.src.times||o.src.times==UINT32_MAX);++pass){
             media::Decoder source(o.src.bytes,o.src.len,o.abort);
             source.audioAhead=isolatedTexture&&continuity&&cfg.audio&&o.src.video;
@@ -51,6 +57,7 @@ void readTrack(Object& o) noexcept {
                 source.device=graphics->av;
                 if(o.cache){source.reusable=&o.cache->ctx;source.reuseCount=&reused;}
                 source.decodePeak=&peakDecode;
+                if(isolatedTexture&&graphics->av)source.deviceStalled=&recycleAfterStall;
             }
             int64_t limit=INT64_MAX;
             const int64_t begin=o.src.begin;
@@ -67,30 +74,101 @@ void readTrack(Object& o) noexcept {
                 ++(surface?hwFrames:swFrames);
                 if(t<begin||t>=limit)return;
                 std::unique_lock l(mu);
-                wake.wait(l,[&]{return o.abort||o.pictures.size()<4;});
+                source.discardBefore=0;
+                if(source.audioAhead&&surface&&realtime&&!dynamicUntil&&
+                   state.phase==DS_PLAYING&&o.phase==DS_RUNNING&&
+                   (source.video->codec_id==AV_CODEC_ID_H264||source.video->codec_id==AV_CODEC_ID_HEVC)){
+                    const auto cursor=position()-o.base-len+begin;
+                    // Keep the tail so that trimming and loop duration are
+                    // still determined by the original timestamp sequence.
+                    const auto end=std::min(limit,source.fmt->duration);
+                    if(cursor-t>100000&&end>100000)
+                        source.discardBefore=std::min(cursor-50000,end-100000);
+                    if(cursor-t<100000)catchingUp=false;
+                    if(!catchingUp&&cursor-t>250000){
+                        // One short head start for the cheapest plane after a
+                        // device-wide stall. Avoid four reference chains all
+                        // competing for the same hardware decoder at once.
+                        catchingUp=true;
+                        wake.wait_for(l,us(35000),[&]{
+                            if(o.abort||state.phase!=DS_PLAYING||o.phase!=DS_RUNNING)return true;
+                            if(o.hasAudio){
+                                if(o.pcm.empty())return true;
+                                const auto& tail=o.pcm.back();
+                                auto endSample=o.audioBase+sampleAt(tail.pts)+int64_t(tail.data.size()/2);
+                                if(endSample-mixCursor<9600)return true;
+                            }
+                            for(const auto& other:objects){
+                                if(other.get()==&o||other->phase!=DS_RUNNING||other->eof||
+                                   !other->shown||other->abort)continue;
+                                const auto& p=other->pictures.empty()?other->shown:other->pictures.back();
+                                const bool earlier=p->w*p->h<w*h||
+                                    (p->w*p->h==w*h&&other->src.id<o.src.id);
+                                if(earlier&&other->base+p->pts+50000<position())return false;
+                            }
+                            return true;
+                        });
+                    }
+                    // The decoder has already retained any references needed
+                    // by later pictures. During a long device stall do not
+                    // recompose pictures which cannot reach the live sink.
+                    // Keep the last shown plane, first frame and stream tail.
+                    if(catchingUp&&o.shown&&cursor-t>100000&&end>t+100000&&
+                       !o.abort&&state.phase==DS_PLAYING&&o.phase==DS_RUNNING){
+                        ++skipped;return;
+                    }
+                }
+                // Keep decoding to the audio clock while the isolated sink is
+                // busy. Otherwise, when it returns all four queued pictures can
+                // be stale. Never discard the only picture for a timestamp.
+                wake.wait(l,[&]{
+                    if(o.abort||o.pictures.size()<4)return true;
+                    if(!realtime||!isolatedTexture||!pace||!outputPending||
+                       state.phase!=DS_PLAYING||o.phase!=DS_RUNNING||dynamicUntil)return false;
+                    if(o.base+o.pictures[1]->pts+15000>position())return false;
+                    o.pictures.pop_front();
+                    ++skipped;
+                    return true;
+                });
                 if(o.abort)throw std::runtime_error("stop");
                 delivered=true;
                 o.pictures.push_back(std::make_shared<Raw>(Raw{len+t-begin,w,h,std::move(rgba),std::move(surface)}));
                 wake.notify_all();
             },[&](int64_t t,std::vector<int16_t> data){
-                const auto pos=sampleAt(t),lo=std::max(pos,sampleAt(begin));
+                const auto pos=sampleAt(t),offset=sampleAt(len)-sampleAt(begin);
+                const auto lo=std::max({pos,sampleAt(begin),queuedUntil-offset});
                 auto hi=pos+int64_t(data.size()/2);
                 if(limit!=INT64_MAX)hi=std::min(hi,sampleAt(limit));
                 if(hi<=lo)return;
                 data.resize(size_t(hi-pos)*2);
                 if(lo!=pos)data.erase(data.begin(),data.begin()+2*(lo-pos));
+                if(!pass&&source.audioAhead&&o.src.times>1&&!begin&&!o.src.tail&&
+                   offset+lo==int64_t(prefix.size()/2)&&prefix.size()<192000){
+                    auto n=std::min(data.size(),size_t(192000-prefix.size()));
+                    prefix.insert(prefix.end(),data.begin(),data.begin()+n);
+                }
                 std::unique_lock l(mu);
                 wake.wait(l,[&]{return o.abort||o.pcm.size()<(source.audioAhead?192u:64u);});
                 if(o.abort)throw std::runtime_error("stop");
                 delivered=true;
-                o.pcm.push_back({timeAt(sampleAt(len)+lo-sampleAt(begin)),std::move(data)});
+                o.pcm.push_back({timeAt(offset+lo),std::move(data)});
+                // Only bridge a measured repeat whose PCM reaches the exact
+                // end of the cycle. Never fill a deliberate gap or extend a
+                // finite track. Trim the duplicate samples on the next pass.
+                if(cycle>2000000&&!prefix.empty()&&
+                   (pass+1<o.src.times||o.src.times==UINT32_MAX)&&
+                   offset+hi==sampleAt(len+cycle)){
+                    o.pcm.push_back({timeAt(offset+hi),prefix});
+                    queuedUntil=offset+hi+int64_t(prefix.size()/2);
+                }
                 wake.notify_all();
             });
             if(o.abort)break;
             auto span=std::min(decoded,limit)-begin;
             if(!delivered||span<=0||len>INT64_MAX/2-span)throw std::runtime_error("empty interval");
             len+=span;
-            if(!pass){std::lock_guard l(mu);o.cycle=span;}
+            if(!pass){std::lock_guard l(mu);o.cycle=cycle=span;}
+            if(span!=cycle)prefix.clear();
         }
     }catch(...){rc=DS_DECODE_ERROR;}
     std::lock_guard l(mu);
@@ -103,7 +181,7 @@ bool primed(const Object& o){
 void startGroup(const Info& m){
     {
         std::lock_guard l(mu);
-        pace=continuity&&cfg.audio;outputPending=false;
+        pace=continuity&&cfg.audio;outputPending=0;lastPublished=-1;
         mixCursor=0;revision=0;repaint=visualDone=false;
         for(unsigned i=0;i<8&&objects.size()<8&&m.tracks[i].bytes;i++){
             auto item=std::make_unique<Object>();
@@ -127,6 +205,9 @@ void startGroup(const Info& m){
         while(k<4)codecs[k++].clear();
     }
     for(auto& o:objects)if(active(*o)&&!o->worker.joinable())o->worker=std::thread([this,p=o.get()]{readTrack(*p);});
+    asyncPublish=isolatedTexture&&fast&&pace&&realtime&&!m.duration;
+    if(asyncPublish)
+        publisher=std::thread([this]{publishLoop();});
     compositor=std::thread([this,m]{groupVideo(m.duration);});
     dispatch=std::thread([this,m]{groupClock(m.duration);});
 }
@@ -165,7 +246,7 @@ int objectControl(uint64_t gen,uint32_t id,uint32_t cmd,float gain){
             catch(...){o.eof=true;o.rc=DS_INTERNAL;wake.notify_all();throw;}
         }
     }else return DS_INVALID;
-    if(cmd!=DS_GAIN)++revision;
+    if(cmd!=DS_GAIN){++revision;++commandEpoch;}
     wake.notify_all();l.unlock();
     if(ev)notifyObject(o,ev);
     return DS_OK;
@@ -175,6 +256,7 @@ int objectControl(uint64_t gen,uint32_t id,uint32_t cmd,float gain){
 void groupVideo(int64_t duration) noexcept {
     constexpr int64_t inf=INT64_MAX;
     int64_t tick=duration?0:inf,j=0,last=-1;
+    auto refillDeadline=Clock::time_point{};
     // Keep one CPU readback buffer per compositor, never across generations.
     std::vector<uint8_t> pixels;
     try{
@@ -182,21 +264,53 @@ void groupVideo(int64_t duration) noexcept {
             std::unique_lock l(mu);
             if(cancel||error||state.phase==DS_IDLE||state.phase==DS_FAULT)return;
             if(!started||state.phase==DS_PAUSED){wake.wait(l);continue;}
+            // During recovery, keep a delayed plane frozen at its last
+            // committed picture. Other streams with current timestamps need
+            // not wait for the slowest decoder to replay its reference chain.
+            const auto now=position();
+            auto behind=[&](const Object& x){
+                return asyncPublish&&last>=0&&!repaint&&x.phase==DS_RUNNING&&
+                       x.shown&&!x.eof&&x.pictures.size()<=1&&
+                       x.base+(x.pictures.empty()?x.shown:x.pictures.front())->pts+50000<now;
+            };
+            bool independent=false;
             if(realtime&&last>=0&&duration==0){
-                const auto now=position();
+                bool refill=false;
                 for(auto& x:objects)if(x->phase==DS_RUNNING){
                     // Absorb a short scheduling spike before discarding decoded
                     // frames. Still drop backlog for a persistently slow sink.
-                    const int64_t grace=pace?15000:(!textureCb&&fast?33333:0);
+                    // GPU readback to a CPU callback can briefly stall for
+                    // more than one frame. Allow 2/30 s for that path only.
+                    // Isolated texture delivery stays on the PCM clock.
+                    const int64_t grace=pace?15000:(!textureCb&&fast?66667:0);
                     while(x->pictures.size()>1&&x->base+x->pictures[1]->pts+grace<=now){
                         x->pictures.pop_front();++skipped;wake.notify_all();
                     }
+                    // If the device stalled as well, the decoder may only just
+                    // have resumed. Give it a bounded chance to supply a newer
+                    // frame before presenting the old queue tail. Preserve EOF
+                    // and sparse streams, and never manufacture a new PTS.
+                    if(isolatedTexture&&pace&&!repaint&&!x->eof&&x->pictures.size()==1&&
+                       x->base+x->pictures.front()->pts+50000<now)refill=true;
+                }
+                if(asyncPublish&&!repaint){
+                    for(const auto& x:objects){
+                        if(x->phase!=DS_RUNNING||x->pictures.empty())continue;
+                        auto t=x->base+x->pictures.front()->pts;
+                        if(t+50000>=now&&t<=now+50000){independent=true;break;}
+                    }
+                }
+                if(refill&&!independent){
+                    auto current=Clock::now();
+                    if(refillDeadline==Clock::time_point{})refillDeadline=current+us(50000);
+                    if(current<refillDeadline){wake.wait_until(l,refillDeadline);continue;}
                 }
             }
             auto rev=revision;
             auto due=tick;
             if(repaint)due=std::min(due,position());
             for(auto& x:objects){
+                if(independent&&behind(*x))continue;
                 if(x->phase==DS_RUNNING&&!x->pictures.empty())
                     due=std::min(due,x->base+x->pictures.front()->pts);
                 if(x->phase==DS_WAITING)due=std::min(due,x->base);
@@ -204,6 +318,7 @@ void groupVideo(int64_t duration) noexcept {
             bool blocked=false;
             for(auto& x:objects){
                 if(x->phase==DS_WAITING&&due>=x->base)blocked=true;
+                if(independent&&behind(*x))continue;
                 if(x->phase==DS_RUNNING&&x->hasPicture&&x->pictures.empty()&&!x->eof&&due>=x->base)blocked=true;
             }
             if(due==inf||blocked){wake.wait(l);continue;}
@@ -219,7 +334,8 @@ void groupVideo(int64_t duration) noexcept {
             size_t i=0;
             for(auto& x:objects){
                 auto p=x->shown;
-                if(x->phase==DS_RUNNING&&!x->pictures.empty()&&x->base+x->pictures.front()->pts<=due+1)
+                if(!(independent&&behind(*x))&&x->phase==DS_RUNNING&&!x->pictures.empty()&&
+                   x->base+x->pictures.front()->pts<=due+1)
                     p=x->pictures.front();
                 keep[i++]=p;
                 if(p)planes[count++]={x->src.id,p->w,p->h,p->data.data(),p->surface.get()};
@@ -227,7 +343,12 @@ void groupVideo(int64_t duration) noexcept {
             l.unlock();
             auto composeStart=Clock::now();
             auto frame=composite(due,planes,count,&pixels);
-            peakCompose=std::max<uint64_t>(peakCompose.load(),std::chrono::duration_cast<us>(Clock::now()-composeStart).count());
+            const auto composeUs=std::chrono::duration_cast<us>(Clock::now()-composeStart).count();
+            peakCompose=std::max<uint64_t>(peakCompose.load(),composeUs);
+            // A long D3D stall can leave driver allocations resident even
+            // after Trim. Recycle once at the next page boundary, never in
+            // the middle of playback or in response to a slow callback.
+            if(asyncPublish&&frame.shared&&composeUs>=250000)recycleAfterStall=true;
             l.lock();
             while(!cancel&&!error&&rev==revision&&state.phase==DS_PLAYING&&position()<due)
                 if(pace&&due>timeAt(mixCursor)+10000)wake.wait(l);
@@ -243,16 +364,25 @@ void groupVideo(int64_t duration) noexcept {
                 }
                 ++i;
             }
+            refillDeadline={};
             repaint=false;last=due;
             if(tick<=due+1){
                 if(tick==duration)tick=inf;
                 else tick=std::min(duration,av_rescale_rnd(++j,1000000,cfg.animation_fps,AV_ROUND_DOWN));
             }
-            visualDone=tick==inf;outputPending=isolatedTexture;wake.notify_all();l.unlock();
+            visualDone=tick==inf;
+            if(isolatedTexture)++outputPending;
+            if(frame.shared&&asyncPublish&&!publishing){
+                pendingEpoch=commandEpoch;
+                pendingTexture=std::move(frame);publishing=true;
+                wake.notify_all();
+                continue;
+            }
+            wake.notify_all();l.unlock();
             auto submit=Clock::now();output(frame);
             pixels.swap(frame.data);
-            if(isolatedTexture){std::lock_guard done(mu);outputPending=false;wake.notify_all();}
-            peakOutput=std::max<uint64_t>(peakOutput.load(),std::chrono::duration_cast<us>(Clock::now()-submit).count());
+            if(isolatedTexture){std::lock_guard done(mu);--outputPending;wake.notify_all();}
+            recordOutput(submit);
         }
     }catch(...){std::lock_guard l(mu);error=DS_INTERNAL;wake.notify_all();}
 }

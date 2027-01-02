@@ -1,12 +1,13 @@
 # FFmpegRoot is retained for existing callers. Static checks do not add it to PATH.
-param([string]$FFmpegRoot)
+param([string]$FFmpegRoot,[string]$Archive)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/..").Path
 $version=(Get-Content "$root/VERSION" -Raw).Trim()
 $name="doc2frame-$version-windows-x64-integration"
 $tmp=Join-Path "$root/dist" ([guid]::NewGuid().ToString('N'))
 New-Item $tmp -ItemType Directory|Out-Null
-tar.exe -xf "$root/dist/$name.zip" -C $tmp
+if(!$Archive){$Archive="$root/dist/$name.zip"}
+tar.exe -xf $Archive -C $tmp
 if($LASTEXITCODE){throw 'Extraction failed'}
 $package=Join-Path $tmp $name
 $dlls=@(Get-ChildItem $package -Recurse -Filter *.dll)

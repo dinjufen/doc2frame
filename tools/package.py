@@ -13,7 +13,7 @@ title = f"doc2frame-{version}-windows-x64-integration"
 dest = Path("dist", title + ".zip")
 dest.parent.mkdir(exist_ok=True)
 files = {}
-for k in ["README.md", "README.en.md", "LICENSE", "THIRD-PARTY.md", "VERSION"]:
+for k in ["README.md", "README.en.md", "CHANGELOG.md", "ROADMAP.md", "ACCEPTANCE.md", "LICENSE", "THIRD-PARTY.md", "VERSION"]:
     files[k] = Path(k).read_bytes()
 for k in ["bin/decksdk.dll","bin/"+pdfium.NAME,"bin/DeckPreview.exe","bin/deck-font.exe","lib/decksdk.lib",
           "Cargo.lock","dependencies.json"]:
@@ -42,6 +42,11 @@ inventory.append(dict(package="PDFium",version="161.0.8216.0", sha256=pdfium.DLL
                       source=pdfium.URL, texts=["bin/pdfium-notices"]))
 abi = json.loads(files["notices/rc2b-abi.json"])
 abi["additional"] += ["d2f_"+s for s in ("aspect","close","goto","info","next","open","prev","release_pdfium","render_page","set_pdf_sampling","version")]
+frozen = json.loads(files["notices/rc3-abi.json"])["ordinals"]
+exports = json.loads(files["notices/abi-v1.json"])["exports"] + abi["additional"]
+if sorted(exports) != sorted(frozen):
+    raise ValueError("C ABI inventory differs from RC3")
+abi["ordinals"] = frozen
 abi["dll"] = hashlib.sha256(files["bin/decksdk.dll"]).hexdigest()
 files["notices/current-abi.json"] = json.dumps(abi,indent=2).encode()
 files["dependencies.json"] = json.dumps(inventory,indent=2).encode()

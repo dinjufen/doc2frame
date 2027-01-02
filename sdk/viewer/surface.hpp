@@ -38,7 +38,9 @@ struct Surface {
         }
     }
     void clear(){
-        cache.clear();image.Reset();context.Reset();device.Reset();adapter.Reset();
+        cache.clear();image.Reset();
+        if(context){context->ClearState();context->Flush();}
+        context.Reset();device.Reset();adapter.Reset();
     }
     void consume(const ds_shared_texture& f){
         if(f.width!=W||f.height!=H||f.dxgi_format!=DXGI_FORMAT_R8G8B8A8_UNORM)throw E_INVALIDARG;

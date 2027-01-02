@@ -11,6 +11,10 @@ gpu::Pool pool;
 ds_texture_cb textureCb=nullptr;
 std::atomic<uint64_t> delivered{},readbacks{},uploads{},retired{},textureErrors{},animated{};
 bool forceReset=false;
+// A blocked consumer or a slow ReleaseSync alone is not a reason to
+// recycle healthy decoders. Track actual hardware decode/composition waits.
+// Only the control thread clears this flag, after joining the old workers.
+std::atomic<bool> recycleAfterStall{};
 int64_t dynamicUntil=0,lastPaint=-1;
 bool ensureDevice(){
     if(!triedDevice){
@@ -22,7 +26,15 @@ bool ensureDevice(){
     }
     return bool(graphics);
 }
-void emitTexture(const Video& v) noexcept {
+// One in-flight handoff, never a queue of old frames. If publication
+// blocks, the compositor can use the other two slots. Only textureGate
+// admits a consumer, preserving the isolated callback serialization rule.
+std::thread publisher;
+Video pendingTexture{};
+bool publishing=false,asyncPublish=false;
+uint64_t commandEpoch=0,pendingEpoch=0;
+int64_t lastPublished=-1;
+void emitTexture(const Video& v,bool background=false) noexcept {
     if(!textureCb)return;
     try{
         if(!graphics)throw std::runtime_error("no texture device");
@@ -37,10 +49,50 @@ void emitTexture(const Video& v) noexcept {
         ds_shared_texture desc{s.handle,s.id,graphics->luid.LowPart,graphics->luid.HighPart,
             cfg.width,cfg.height,DXGI_FORMAT_R8G8B8A8_UNORM,v.pts,uint32_t(bool(v.shared))};
         lease->publish();
+        // ReleaseSync can stall in the driver even if composition completed
+        // on time. Do not send an obsolete frame to a live, isolated sink.
+        std::unique_lock<std::mutex> serial(textureGate,std::defer_lock);
+        if(background)serial.lock();
+        if(v.shared&&asyncPublish){
+            bool stale;
+            {
+                std::lock_guard l(mu);
+                stale=cancel||state.phase!=DS_PLAYING||v.pts<=lastPublished||
+                      (background&&pendingEpoch!=commandEpoch)||
+                      (realtime&&position()>v.pts+50000);
+                if(!stale)lastPublished=v.pts;
+            }
+            if(stale){
+                if(serial.owns_lock())serial.unlock();
+                lease->retract();
+                return;
+            }
+        }
         CallbackScope scope;
         textureCb(cfg.user,&desc);
         ++delivered;
     }catch(...){++textureErrors;}
+}
+void publishLoop() noexcept {
+    for(;;){
+        std::unique_lock l(mu);
+        wake.wait(l,[&]{return cancel||pendingTexture.shared;});
+        if(!pendingTexture.shared)return;
+        auto frame=std::move(pendingTexture);
+        const bool send=!cancel;
+        l.unlock();
+        const auto start=Clock::now();
+        if(send)emitTexture(frame,true);
+        frame.shared.reset();
+        recordOutput(start);
+        l.lock();
+        publishing=false;--outputPending;wake.notify_all();
+    }
+}
+void recordOutput(Clock::time_point start){
+    const uint64_t elapsed=std::chrono::duration_cast<us>(Clock::now()-start).count();
+    auto old=peakOutput.load();
+    while(old<elapsed&&!peakOutput.compare_exchange_weak(old,elapsed)){}
 }
 void prepareScene(const gpu::Input* in,size_t n,int64_t at=0,bool refresh=false){
 
